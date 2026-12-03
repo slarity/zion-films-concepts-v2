@@ -103,3 +103,7 @@ h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{ margin:0 } ol,ul{ padding:0; list-s
   .stars::-webkit-scrollbar{ display:none }
   .stars li{ scroll-snap-align:start; scroll-margin-left:calc(var(--gutter, 20px) - 10px) }
 }
+
+/* Phrases that must never break in the middle ("Tell us."); when the line is too long the whole phrase drops to the next line */
+.nb, .voices__title b, body.founder h1 b{ white-space:nowrap }
+.voices__title, .notice__title, body.founder h1{ text-wrap:balance }
