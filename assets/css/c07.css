@@ -312,16 +312,16 @@ body.c07 .nf__in, body.c07 .nf__text, body.c07 .next__text, body.c07 .film__meta
 body.c07 .next__text .stars, body.c07 .nf__text .stars{ max-width:100%; justify-self:stretch }
 body.c07 .film{ container-type:inline-size }
 @container (max-width:860px){
-  body.c07 .film__meta .stars{ --pic:48px; gap:8px }
-  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 18px) }
-  body.c07 .film__meta .stars b{ font-size:12px }
+  body.c07 .film__meta .stars{ --pic:44px; gap:6px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 16px) }
+  body.c07 .film__meta .stars b{ font-size:11px }
   body.c07 .film__meta .stars li > span:last-child{ font-size:11px }
 }
 @media (max-width:899px){ body.c07 .nf__in{ grid-template-columns:minmax(0, 1fr) } }
 @media (min-width:760px){ body.c07 .next__text .stars, body.c07 .nf__text .stars{ margin-left:-10px } }
 @container (max-width:860px){
   body.c07 .film__act{ gap:var(--s-2) }
-  body.c07 .film__act .btn{ min-height:44px; padding:0 18px; font-size:14px }
+  body.c07 .film__act .btn{ min-height:42px; padding:0 14px; font-size:13px; gap:8px }
 }
 @media (max-width:759px){
   body.c07 .next__text .stars, body.c07 .nf__text .stars{ max-width:none }
@@ -332,4 +332,17 @@ body.c07 .film{ container-type:inline-size }
   body.c07 .nf__text .stars{ margin-top:var(--s-4) }
   body.c07 .nf__cta{ margin-top:var(--s-5); gap:var(--s-2) }
   body.c07 .nf__cta .btn{ min-height:46px; padding:0 18px; font-size:14px }
+}
+@media (min-width:900px){
+  body.c07 .film__meta .stars{ --pic:52px; gap:10px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 18px) }
+  body.c07 .film__meta .stars b{ font-size:12px }
+  body.c07 .film__meta{ column-gap:var(--s-5) }
+}
+@container (max-width:860px){
+  body.c07 .film__meta .stars{ --pic:42px; gap:5px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 14px) }
+  body.c07 .film__meta .stars b{ font-size:11px }
+  body.c07 .film__meta .stars li > span:last-child{ font-size:10px }
+  body.c07 .film__act{ flex-wrap:nowrap }
 }

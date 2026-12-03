@@ -323,3 +323,9 @@ body.c03 .nf__text .stars{ margin-top:var(--s-5) }
 }
 body.c03 .ch__note .stars{ margin-top:var(--s-6) }
 @media (min-width:760px){ body.c03 .ch__note .stars{ margin-left:-10px } }
+@media (min-width:760px){
+  body.c03 .ch__note .stars{ --pic:clamp(40px, 3.3vw, 48px); gap:6px; margin-left:-8px }
+  body.c03 .ch__note .stars li{ width:calc(var(--pic) + 16px) }
+  body.c03 .ch__note .stars b{ font-size:11px }
+  body.c03 .ch__note .stars li > span:last-child{ font-size:10px }
+}

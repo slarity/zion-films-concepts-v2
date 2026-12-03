@@ -89,15 +89,17 @@ h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{ margin:0 } ol,ul{ padding:0; list-s
 /* ---------- Star row: round portraits of a film's cast and key crew, in official billing order ----------
    <ul class="stars"><li><span class="stars__pic"><img></span><b>Name</b><span>Role</span></li></ul>
    No photo: <span class="stars__pic stars__pic--mono">KK</span>. On narrow screens the row swipes sideways. */
-.stars{ --pic:clamp(56px, 4.6vw, 72px); display:flex; gap:clamp(14px, 1.6vw, 24px); margin:0; padding:0; list-style:none }
-.stars li{ flex:0 0 auto; display:grid; justify-items:center; align-content:start; width:calc(var(--pic) + 28px); text-align:center }
+.stars{ --pic:clamp(52px, 4.2vw, 64px); display:flex; gap:clamp(8px, 1.1vw, 16px); margin:0; padding:0; list-style:none; max-width:100%; overflow-x:auto; scrollbar-width:none }
+.stars::-webkit-scrollbar{ display:none }
+.stars li{ flex:0 0 auto; display:grid; justify-items:center; align-content:start; width:calc(var(--pic) + 22px); text-align:center }
 .stars__pic{ display:grid; place-items:center; width:var(--pic); aspect-ratio:1; margin-bottom:10px; border-radius:50%; overflow:hidden; background:color-mix(in srgb, var(--fg, var(--ink)) 10%, transparent); box-shadow:0 0 0 1px var(--rule, var(--line)) }
 .stars__pic img{ width:100%; height:100%; object-fit:cover }
 .stars__pic--mono{ font:500 calc(var(--pic) * .3)/1 var(--font-text); letter-spacing:.02em; color:var(--fg-mute, var(--mute)) }
 .stars b{ font:500 13px/1.25 var(--font-text); color:var(--fg, var(--ink)); text-wrap:balance }
 .stars li > span:last-child{ margin-top:3px; font:400 12px/1.25 var(--font-text); color:var(--fg-mute, var(--mute)); text-wrap:balance }
 @media (max-width:759px){
-  .stars{ --pic:60px; gap:10px; margin-inline:calc(var(--gutter, 20px) * -1); padding-inline:calc(var(--gutter, 20px) - 10px) var(--gutter, 20px); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch }
+  .stars li{ width:calc(var(--pic) + 28px) }
+  .stars{ --pic:60px; gap:10px; max-width:none; margin-inline:calc(var(--gutter, 20px) * -1); padding-inline:calc(var(--gutter, 20px) - 10px) var(--gutter, 20px); overflow-x:auto; scroll-snap-type:x proximity; scrollbar-width:none; -webkit-overflow-scrolling:touch }
   .stars::-webkit-scrollbar{ display:none }
   .stars li{ scroll-snap-align:start; scroll-margin-left:calc(var(--gutter, 20px) - 10px) }
 }
