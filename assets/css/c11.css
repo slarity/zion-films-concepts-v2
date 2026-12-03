@@ -372,3 +372,9 @@ body.c11 .nf__text .stars{ margin-top:var(--s-5) }
 }
 body.c11 .film__body .stars{ padding-block:var(--s-5); border-block:1px solid var(--rule) }
 body.c11 .film__body{ min-width:0 }
+@media (min-width:900px){
+  body.c11 .film__body .stars{ --pic:clamp(44px, 3.6vw, 52px); gap:clamp(4px, .7vw, 10px) }
+  body.c11 .film__body .stars li{ width:calc(var(--pic) + 18px) }
+  body.c11 .film__body .stars b{ font-size:12px }
+  body.c11 .film__body .stars li > span:last-child{ font-size:11px }
+}

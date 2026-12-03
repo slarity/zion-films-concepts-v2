@@ -346,3 +346,14 @@ body.c07 .film{ container-type:inline-size }
   body.c07 .film__meta .stars li > span:last-child{ font-size:10px }
   body.c07 .film__act{ flex-wrap:nowrap }
 }
+@container (max-width:860px){
+  body.c07 .film__meta .stars{ --pic:38px; gap:4px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 13px) }
+  body.c07 .film__meta .stars b{ font-size:10px }
+  body.c07 .film__meta .stars li > span:last-child{ font-size:9.5px }
+}
+@media (min-width:900px){
+  body.c07 .next__text .stars{ --pic:clamp(46px, 3.9vw, 56px); gap:clamp(4px, .5vw, 8px) }
+  body.c07 .next__text .stars li{ width:calc(var(--pic) + 20px) }
+  body.c07 .next__text .stars b{ font-size:12px }
+}
