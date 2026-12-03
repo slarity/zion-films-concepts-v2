@@ -357,3 +357,23 @@ body.c07 .film{ container-type:inline-size }
   body.c07 .next__text .stars li{ width:calc(var(--pic) + 20px) }
   body.c07 .next__text .stars b{ font-size:12px }
 }
+
+/* Round 11 · With Love row at the same size as the other films (six faces) */
+@media (min-width:900px){
+  body.c07 .film__meta .stars{ --pic:56px; gap:10px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 20px) }
+}
+@container (max-width:860px){
+  body.c07 .film__meta .stars{ --pic:46px; gap:5px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 14px) }
+  body.c07 .film__meta .stars b{ font-size:11px }
+  body.c07 .film__meta .stars li > span:last-child{ font-size:10px }
+}
+@media (max-width:899px){
+  body.c07 .film__meta .stars{ --pic:60px; gap:10px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 28px) }
+  body.c07 .film__meta .stars b{ font-size:13px }
+  body.c07 .film__meta .stars li > span:last-child{ font-size:12px }
+  body.c07 .film__act{ flex-wrap:wrap; gap:var(--s-3) }
+  body.c07 .film__act .btn{ min-height:48px; padding:0 22px; font-size:15px }
+}
