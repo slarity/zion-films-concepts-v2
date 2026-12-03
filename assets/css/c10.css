@@ -1,0 +1,131 @@
+/* ==========================================================================
+   CONCEPT 10 · LEGACY
+   Classic, centred, formal. One axis down the middle of the page: hairline
+   rules, spaced-caps labels, framed pictures with a mat and a plaque.
+   Warm: hero and founder on deep; films on paper; the rest restrained.
+   Tokens only. Everything scoped under body.c10.
+   ========================================================================== */
+body.c10{ --nav-h:72px; --side:calc(2 * var(--gutter)); --narrow:min(100% - var(--side), 760px); --broad:min(100% - var(--side), 1200px); background:var(--paper) }
+body.c10 .s-deep{ --mat:var(--deep-2); --hl:color-mix(in srgb, var(--on-deep-mute) 46%, transparent) }
+body.c10 .s-paper{ --mat:var(--white); --hl:color-mix(in srgb, var(--ink) 22%, transparent) }
+body.c10 .s-white{ --mat:var(--paper); --hl:color-mix(in srgb, var(--ink) 22%, transparent) }
+
+/* ---------- shared pieces ---------- */
+body.c10 .col{ display:grid; justify-items:center; gap:var(--s-5); width:var(--narrow); margin-inline:auto; text-align:center }
+body.c10 .col > *{ min-width:0; max-width:100% }
+body.c10 .label{ letter-spacing:.24em; margin-right:-.24em }
+body.c10 .rule{ display:block; width:64px; height:1px; background:var(--hl) }
+body.c10 .rule--v{ width:1px; height:72px; transform-origin:50% 0 }
+body.c10 .rule--long{ width:var(--narrow); margin-inline:auto }
+body.c10 .crest{ height:40px; width:auto }
+body.c10 .crest--sm{ height:28px; color:var(--fg-mute) }
+body.c10 b{ font-weight:500 }
+
+/* the framed picture: outer rule, mat, inner rule, plaque */
+body.c10 .plate{ display:grid; justify-items:center; gap:var(--s-5); width:min(100% - var(--side), 620px); margin-inline:auto }
+body.c10 .plate--wide{ width:min(100% - var(--side), 1040px) }
+body.c10 .plate--portrait{ width:min(100% - var(--side), 384px) }
+body.c10 .plate__mat{ width:100%; padding:clamp(10px, 2.2vw, 28px); background:var(--mat); border:1px solid var(--hl) }
+body.c10 .plate__mat > *{ display:block; width:100%; box-shadow:0 0 0 1px var(--hl) }
+body.c10 .plate__mat > .ph{ display:grid }
+body.c10 .plate--wide .frame{ aspect-ratio:16/9 }
+body.c10 .film__pic{ aspect-ratio:3/2 }
+body.c10 .plate--portrait img{ height:auto; aspect-ratio:4/5; object-fit:cover }
+body.c10 .plaque{ display:inline-flex; flex-direction:column; align-items:center; gap:var(--s-2); max-width:100%; padding:var(--s-3) var(--s-5); border:1px solid var(--hl);
+  font:500 11px/1.4 var(--font-text); letter-spacing:.2em; text-transform:uppercase; text-align:center; color:var(--fg-2) }
+body.c10 .plaque span{ margin-right:-.2em }
+body.c10 .plaque i{ width:16px; height:1px; background:var(--hl) }
+@media (min-width:620px){
+  body.c10 .plaque{ flex-direction:row; gap:var(--s-4) }
+  body.c10 .plaque i{ width:1px; height:12px }
+}
+
+/* ---------- NAV ---------- */
+body.c10 .nav{ position:absolute; inset:0 0 auto 0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:var(--s-5); height:var(--nav-h); padding-inline:var(--gutter);
+  color:var(--on-deep); transition:background-color var(--dur-3), color var(--dur-3), box-shadow var(--dur-3) }
+body.c10 .nav.is-scrolled{ position:fixed; animation:c10-nav var(--dur-3) var(--ease-out); color:var(--ink); background:color-mix(in srgb, var(--paper) 90%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 1px 0 var(--line) }
+@keyframes c10-nav{ from{ transform:translateY(-100%) } to{ transform:none } }
+body.c10 .nav__logo{ display:flex; align-items:center; min-height:44px }
+body.c10 .nav__logo svg{ height:20px; width:auto }
+body.c10 .nav__links{ display:flex; align-items:center; gap:var(--s-6); font:500 12px/1 var(--font-text); letter-spacing:.16em; text-transform:uppercase }
+body.c10 .nav__links a{ display:none; align-items:center; min-height:44px; transition:opacity var(--dur-2) }
+body.c10 .nav__links a:hover{ opacity:.55 }
+body.c10 .nav .lang{ letter-spacing:0; text-transform:none }
+@media (min-width:760px){ body.c10 .nav__links a{ display:inline-flex } }
+
+/* ---------- HERO ---------- */
+body.c10 .hero{ display:grid; gap:var(--s-8); padding:calc(var(--nav-h) + var(--s-8)) 0 var(--section) }
+body.c10 .hero .col{ width:var(--broad); gap:var(--s-5) }
+body.c10 .hero .label{ margin-top:var(--s-2) }
+body.c10 .hero__title{ font:200 clamp(34px, 7.6vw, 112px)/1.03 var(--font-display); letter-spacing:-.04em }
+body.c10 .hero__title span{ display:block }
+body.c10 .hero__line{ max-width:26ch; font:300 var(--t-lead)/1.4 var(--font-display); color:var(--fg-2) }
+body.c10 .hero .rule--v{ margin-top:var(--s-4) }
+
+/* ---------- FILMS ---------- */
+body.c10 .films{ display:grid; gap:var(--s-9); padding-block:var(--section) }
+body.c10 .head__title{ font:200 var(--t-h2)/1.05 var(--font-display); letter-spacing:-.04em; text-wrap:balance }
+body.c10 .head .rule{ margin-top:var(--s-4) }
+body.c10 .film{ display:grid; justify-items:center; gap:var(--s-6); text-align:center }
+body.c10 .film > *{ min-width:0 }
+body.c10 .film__no{ font:300 20px/1 var(--font-display); letter-spacing:.24em; margin-right:-.24em; color:var(--accent-text) }
+body.c10 .film__pic{ cursor:pointer }
+body.c10 button.film__pic > img{ transition:transform var(--dur-4) var(--ease-out) }
+body.c10 button.film__pic:hover > img{ transform:scale(1.03) }
+body.c10 .play{ position:absolute; inset:0; margin:auto; display:grid; place-items:center; width:72px; height:72px; border-radius:var(--r-pill); background:var(--white); color:var(--ink);
+  transition:transform var(--dur-3) var(--ease-out) }
+body.c10 .play svg{ width:13px; height:auto; margin-left:3px }
+body.c10 button.film__pic:hover .play{ transform:scale(1.08) }
+body.c10 .film__title{ max-width:calc(100% - var(--side)); font:200 clamp(44px, 1.5rem + 5.4vw, 108px)/1 var(--font-display); letter-spacing:-.045em }
+body.c10 .roll{ display:grid; width:min(100% - var(--side), 520px) }
+body.c10 .roll > div{ display:grid; gap:6px; padding-block:var(--s-4); border-top:1px solid var(--hl) }
+body.c10 .roll > div:last-child{ border-bottom:1px solid var(--hl) }
+body.c10 .roll dt{ font:500 11px/1.3 var(--font-text); letter-spacing:.2em; margin-right:-.2em; text-transform:uppercase; color:var(--fg-mute) }
+body.c10 .roll dd{ font:300 clamp(19px, 1rem + .5vw, 24px)/1.25 var(--font-display); letter-spacing:-.015em; overflow-wrap:break-word }
+body.c10 .status{ display:inline-flex; align-items:center; gap:10px; font:500 12px/1.3 var(--font-text); letter-spacing:.16em; text-transform:uppercase }
+body.c10 .status .dot{ background:var(--key) }
+
+/* ---------- STATEMENT ---------- */
+body.c10 .creed{ padding-block:var(--section) }
+body.c10 .creed .col{ width:var(--broad); gap:var(--s-7) }
+body.c10 .creed__text{ font:200 clamp(28px, 7.6vw, 100px)/1.06 var(--font-display); letter-spacing:-.04em }
+body.c10 .creed__text span{ display:block }
+
+/* ---------- NEW TALENT ---------- */
+body.c10 .firsts{ display:grid; gap:var(--s-8); padding-block:var(--section) }
+body.c10 .trio{ display:grid; width:var(--broad); margin-inline:auto; text-align:center }
+body.c10 .trio li{ display:grid; align-content:start; justify-items:center; gap:var(--s-3); min-width:0; padding:var(--s-6) var(--s-4); border-top:1px solid var(--hl) }
+body.c10 .trio li:last-child{ border-bottom:1px solid var(--hl) }
+body.c10 .trio h3{ font:300 clamp(26px, 1rem + 1.5vw, 38px)/1.1 var(--font-display); letter-spacing:-.03em; text-wrap:balance; overflow-wrap:break-word }
+body.c10 .trio li > p:last-child{ color:var(--fg-2) }
+@media (min-width:860px){
+  body.c10 .trio{ grid-template-columns:repeat(3, minmax(0, 1fr)); border-block:1px solid var(--hl) }
+  body.c10 .trio li, body.c10 .trio li:last-child{ padding:var(--s-8) var(--s-5); border:0 }
+  body.c10 .trio li + li{ border-left:1px solid var(--hl) }
+}
+
+/* ---------- FOUNDER ---------- */
+body.c10 .founder{ display:grid; gap:var(--s-7); padding-block:var(--section) }
+body.c10 .founder__name{ font:200 clamp(38px, 1.5rem + 4.6vw, 96px)/1 var(--font-display); letter-spacing:-.045em; text-wrap:balance }
+body.c10 .founder__role{ font:500 12px/1.4 var(--font-text); letter-spacing:.24em; margin-right:-.24em; text-transform:uppercase; color:var(--fg-mute) }
+body.c10 .story{ display:grid; justify-items:center; gap:var(--s-6); margin-top:var(--s-6) }
+body.c10 .story p{ font:300 clamp(20px, 1rem + .9vw, 30px)/1.42 var(--font-display); letter-spacing:-.015em; text-wrap:pretty }
+body.c10 .founder__close{ margin-top:var(--s-8); font:200 var(--t-h2)/1.06 var(--font-display); letter-spacing:-.04em; text-wrap:balance; color:var(--accent-text) }
+body.c10 .founder .btn--line{ margin-top:var(--s-4); box-shadow:inset 0 0 0 1px var(--fg-mute) }
+body.c10 .founder .btn--line:hover{ box-shadow:inset 0 0 0 1px var(--fg) }
+
+/* ---------- NEW VOICES ---------- */
+body.c10 .voices{ padding-block:var(--section) }
+body.c10 .voices__title{ font:200 var(--t-h1)/1 var(--font-display); letter-spacing:-.045em; text-wrap:balance }
+body.c10 .voices__line{ font:300 var(--t-lead)/1.4 var(--font-display); color:var(--fg-2) }
+body.c10 .voices .btn{ margin-top:var(--s-4) }
+
+/* ---------- FOOTER ---------- */
+body.c10 .foot{ display:grid; justify-items:center; gap:var(--s-7); padding:var(--section) 0 calc(80px + var(--s-5)); text-align:center }
+body.c10 .foot__big{ font:200 var(--t-h2)/1.05 var(--font-display); letter-spacing:-.04em }
+body.c10 .foot__addr{ font-size:var(--t-small); color:var(--fg-2) }
+body.c10 .foot__links{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 var(--s-6); width:var(--narrow); padding-block:var(--s-3); border-block:1px solid var(--hl);
+  font:500 12px/1 var(--font-text); letter-spacing:.16em; text-transform:uppercase }
+body.c10 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; transition:opacity var(--dur-2) }
+body.c10 .foot__links a:hover{ opacity:.55 }
+body.c10 .foot__fine{ display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-2) var(--s-5); width:var(--narrow); font-size:13px; color:var(--fg-mute) }

@@ -1,0 +1,181 @@
+/* ==========================================================================
+   ZION FILMS · Concept 02 · Gallery
+   A bright, centred gallery: very large light type, one picture tile that
+   grows to full width, then a bento grid of films and facts.
+   Colours come only from tokens.css. Everything is scoped under body.c02.
+   Signature: the scaling hero tile (assets/js/c02.js) and the bento grid.
+   ========================================================================== */
+body.c02{
+  --nav-h:56px;
+  --tile-r:calc(var(--r-1) * 3);                         /* every tile: 24px corners */
+  --g:clamp(12px, 1.25vw, 20px);                         /* gap between tiles */
+  --pad:clamp(20px, 2.6vw, 40px);                        /* padding inside a tile */
+  --W:min(var(--max), 100vw - 2 * var(--gutter));        /* inner width of .wrap */
+  --edge:color-mix(in srgb, var(--ink) 6%, transparent); /* quiet edge on light tiles */
+  background:var(--white); color:var(--ink);
+}
+
+/* ---------- NAV: logo left, links centred, toggle right ---------- */
+body.c02 .nav{ position:fixed; inset:0 0 auto; z-index:60; height:var(--nav-h);
+  transition:background-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out) }
+body.c02 .nav.is-scrolled{ background:color-mix(in srgb, var(--white) 80%, transparent);
+  -webkit-backdrop-filter:saturate(1.8) blur(20px); backdrop-filter:saturate(1.8) blur(20px);
+  box-shadow:0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent) }
+body.c02 .nav__in{ position:relative; height:100%; display:flex; align-items:center; justify-content:space-between; gap:var(--s-5) }
+body.c02 .nav__logo{ display:inline-flex; align-items:center; min-height:44px }
+body.c02 .nav__logo svg{ height:26px; width:auto }
+body.c02 .nav__links{ position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); display:flex; gap:clamp(24px, 3.4vw, 48px) }
+body.c02 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:400 13px/1 var(--font-text); letter-spacing:.01em; color:var(--ink); opacity:.7; transition:opacity var(--dur-2) }
+body.c02 .nav__links a:hover{ opacity:1 }
+@media (max-width:759px){ body.c02 .nav__links{ display:none } }
+
+/* ---------- HERO ---------- */
+body.c02 .hero__head{ display:grid; justify-items:center; align-content:center; text-align:center;
+  min-height:min(86vh, 900px); min-height:min(86svh, 900px);
+  padding-block:calc(var(--nav-h) + var(--s-6)) var(--s-7) }
+body.c02 .hero__h{ margin-top:var(--s-5); font:200 clamp(56px, 18.4vw, 112px)/1 var(--font-display); letter-spacing:-.05em }
+body.c02 [data-split] > div{ padding-bottom:.14em; margin-bottom:-.14em }   /* room for descenders inside the line masks */
+body.c02 .hero__sub{ margin-top:var(--s-5); max-width:24ch; font-size:var(--t-lead); line-height:1.4; color:var(--ink-2); text-wrap:balance }
+body.c02 .hero__cta{ display:flex; flex-wrap:wrap; justify-content:center; gap:var(--s-3); margin-top:var(--s-6) }
+@media (max-width:399px){ body.c02 .hero__cta{ gap:var(--s-2) } body.c02 .hero__cta .btn{ padding-inline:20px } }
+@media (min-width:700px){
+  body.c02 .hero__h{ font-size:clamp(80px, 11.6vw, 184px) }
+  body.c02 .hero__sub{ max-width:none }
+}
+
+/* the tile: full width of the wrap by default; c02.js scrubs it up from 86% */
+body.c02 .hero__tile{ position:relative; display:block; overflow:hidden; isolation:isolate; border-radius:var(--tile-r); transform-origin:50% 0; will-change:transform }
+body.c02 .hero__tile .frame{ aspect-ratio:4/3 }
+@media (min-width:600px){ body.c02 .hero__tile .frame{ aspect-ratio:16/9 } }
+@media (min-width:1000px){ body.c02 .hero__tile .frame{ aspect-ratio:2/1 } }
+body.c02 .hero__cap{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-5); margin-top:var(--s-4); font:400 var(--t-small)/1.4 var(--font-text); color:var(--mute) }
+body.c02 .hero__cap span{ display:inline-flex; align-items:center; gap:var(--s-2) }
+
+/* round play button on the two With Love pictures */
+body.c02 .play{ position:absolute; right:clamp(12px, 1.6vw, 24px); bottom:clamp(12px, 1.6vw, 24px); display:grid; place-items:center; width:clamp(44px, 4.4vw, 64px); aspect-ratio:1; border-radius:50%;
+  background:color-mix(in srgb, var(--white) 90%, transparent); color:var(--ink); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  transition:transform var(--dur-3) var(--ease-out) }
+body.c02 .play svg{ width:22%; height:auto; margin-left:6% }
+body.c02 a:hover > .play{ transform:scale(1.1) }
+
+/* status dots: the only place besides the primary button where the key colour appears */
+body.c02 .dot--live{ position:relative }
+body.c02 .dot--live::after{ content:""; position:absolute; inset:0; border-radius:50%; background:inherit; animation:c02-ping 2.4s var(--ease-out) infinite }
+body.c02 .dot--next{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--key) }
+@keyframes c02-ping{ 0%{ transform:scale(1); opacity:.55 } 70%,100%{ transform:scale(3); opacity:0 } }
+
+/* ---------- SECTION HEAD ---------- */
+body.c02 .films{ padding-top:var(--section) }
+body.c02 .head{ display:grid; justify-items:center; gap:var(--s-4); margin-bottom:clamp(var(--s-7), 6vw, var(--s-9)); text-align:center }
+body.c02 .head__h{ font:200 clamp(36px, 5.6vw, 88px)/1.04 var(--font-display); letter-spacing:-.045em }
+body.c02 .head__h span{ display:inline-block }     /* breaks only between the two sentences */
+
+/* ---------- BENTO ----------
+   --c is the width of one column, worked out from the page width, so the rows can be sized
+   from it: picture tiles then keep a fixed landscape shape while text tiles stretch. */
+body.c02 .bento{ --c:calc((var(--W) - var(--g)) / 2);
+  display:grid; gap:var(--g); grid-template-columns:repeat(2, minmax(0, 1fr));
+  grid-template-areas:"wl wl" "a b" "p4 p4" "ks ks" "c c" "nt nt" "p2 p2" "mrp mrp" }
+body.c02 .tile{ position:relative; min-width:0; overflow:hidden; isolation:isolate; border-radius:var(--tile-r); background:var(--paper); box-shadow:inset 0 0 0 1px var(--edge) }
+body.c02 .tile--wl{ grid-area:wl }  body.c02 .tile--ks{ grid-area:ks }  body.c02 .tile--nt{ grid-area:nt }  body.c02 .tile--mrp{ grid-area:mrp }
+body.c02 .tile--a{ grid-area:a }    body.c02 .tile--b{ grid-area:b }    body.c02 .tile--c{ grid-area:c }
+body.c02 .tile--p4{ grid-area:p4 }  body.c02 .tile--p2{ grid-area:p2 }
+
+/* film tiles */
+body.c02 .film{ display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:var(--s-5); padding:var(--pad) }
+body.c02 .film .chip{ background:var(--white) }
+body.c02 .film__main{ display:grid; justify-items:start }
+body.c02 .film__main > * + *{ margin-top:var(--s-3) }
+body.c02 .film__main > .btn{ margin-top:var(--s-5) }
+body.c02 .film__title{ font:300 clamp(34px, 4.1vw, 60px)/1 var(--font-display); letter-spacing:-.04em }
+body.c02 .film__title--xl{ font-size:clamp(40px, 5vw, 76px) }
+body.c02 .credits{ font:400 13px/1.55 var(--font-text); color:var(--ink) }
+body.c02 .credits span{ color:var(--mute) }
+
+body.c02 .tile--wl{ display:grid; grid-template-columns:minmax(0, 1fr) }
+body.c02 .wl__pic{ position:relative; display:block; order:-1; aspect-ratio:4/3 }
+body.c02 .wl__pic .frame{ position:absolute; inset:0 }
+
+body.c02 .tile--ks{ display:flex; flex-direction:column }
+body.c02 .ks__ph{ flex:none; aspect-ratio:16/10 }
+
+/* statement tiles */
+body.c02 .tile--say{ display:grid; place-items:center; padding:var(--pad); text-align:center;
+  font:200 clamp(21px, calc(var(--c) * .16), 44px)/1.04 var(--font-display); letter-spacing:-.04em }
+body.c02 .say > span{ display:block }
+body.c02 .tile--a, body.c02 .tile--b{ min-height:var(--c) }                       /* phones: two squares side by side */
+body.c02 .tile--c{ min-height:calc(var(--c) * .8); font-size:clamp(28px, calc(var(--c) * .21), 48px) }
+body.c02 .tile--c .say > span{ display:inline-block }
+
+/* picture tiles: landscape only */
+body.c02 .tile--pic{ aspect-ratio:3/2; box-shadow:none }
+body.c02 .tile--pic .frame{ position:absolute; inset:0 }
+
+/* new talent */
+body.c02 .tile--nt{ display:flex; flex-direction:column; justify-content:space-between; gap:var(--s-6); padding:var(--pad); background:var(--mist) }
+body.c02 .nt__h{ margin-top:var(--s-3); font:300 clamp(28px, calc(var(--c) * .105), 48px)/1.04 var(--font-display); letter-spacing:-.035em }
+body.c02 .nt__h span{ display:inline-block }
+body.c02 .tile--nt .label{ color:var(--ink-2) }
+body.c02 .firsts li{ display:grid; gap:2px; padding-block:var(--s-3); border-top:1px solid color-mix(in srgb, var(--ink) 12%, transparent) }
+body.c02 .firsts li:last-child{ padding-bottom:0 }
+body.c02 .firsts b{ font:500 15px/1.3 var(--font-text) }
+body.c02 .firsts span{ font:400 13px/1.45 var(--font-text); color:var(--ink-2) }
+
+/* partner */
+body.c02 .tile--mrp{ display:flex; flex-direction:column; justify-content:space-between; gap:var(--s-6); padding:var(--pad); background:var(--white); box-shadow:inset 0 0 0 1px var(--line) }
+body.c02 .mrp__name{ font:300 clamp(26px, calc(var(--c) * .085), 40px)/1.05 var(--font-display); letter-spacing:-.03em }
+body.c02 .mrp__note{ margin-top:var(--s-1); font-size:var(--t-small); line-height:1.4; color:var(--mute) }
+
+/* tablet: two columns, the With Love tile splits into words and picture */
+@media (min-width:700px){
+  body.c02 .bento{ grid-template-areas:"wl wl" "a p4" "ks nt" "p2 b" "c mrp";
+    grid-template-rows:minmax(calc(var(--c) * 1.16), auto) calc(var(--c) * .68) minmax(calc(var(--c) * 1.2), auto) calc(var(--c) * .68) minmax(calc(var(--c) * .5), auto) }
+  body.c02 .tile--wl{ grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) }
+  body.c02 .wl__pic{ order:0; aspect-ratio:auto }
+  body.c02 .ks__ph{ flex:1 1 auto; min-height:120px; aspect-ratio:auto }
+  body.c02 .tile--say, body.c02 .tile--c{ font-size:clamp(28px, calc(var(--c) * .135), 64px) }
+  body.c02 .tile--a, body.c02 .tile--b, body.c02 .tile--c{ min-height:0 }
+  body.c02 .tile--pic{ aspect-ratio:auto }
+}
+/* desktop: three columns */
+@media (min-width:1100px){
+  body.c02 .bento{ --c:calc((var(--W) - 2 * var(--g)) / 3); grid-template-columns:repeat(3, minmax(0, 1fr));
+    grid-template-areas:"wl wl a" "wl wl p4" "p2 ks nt" "b ks nt" "c c mrp";
+    grid-template-rows:minmax(calc(var(--c) * .5), auto) calc(var(--c) * .68) calc(var(--c) * .68) minmax(calc(var(--c) * .5), auto) minmax(calc(var(--c) * .5), auto) }
+}
+
+/* ---------- FOUNDER: one wide tile ---------- */
+body.c02 .founder{ padding-top:var(--section) }
+body.c02 .ftile{ display:grid; gap:var(--s-6); padding:clamp(20px, 4.4vw, 64px); border-radius:var(--tile-r); background:var(--paper); box-shadow:inset 0 0 0 1px var(--edge) }
+body.c02 .ftile__pic{ width:min(100%, 360px) }
+body.c02 .ftile__pic .frame{ aspect-ratio:4/5; border-radius:calc(var(--r-1) * 2) }
+body.c02 .ftile__body{ display:grid; justify-items:start; align-content:center; min-width:0 }
+body.c02 .ftile__name{ margin-top:var(--s-3); font:200 clamp(36px, 4.7vw, 72px)/1.02 var(--font-display); letter-spacing:-.045em }
+body.c02 .ftile__role{ margin-top:var(--s-3); font:500 var(--t-small)/1.3 var(--font-text); color:var(--mute) }
+body.c02 .ftile__lead{ margin-top:var(--s-6); max-width:46ch; font-size:var(--t-lead); line-height:1.4; color:var(--ink); text-wrap:pretty }
+body.c02 .ftile__text{ margin-top:var(--s-4); max-width:58ch; color:var(--ink-2); text-wrap:pretty }
+body.c02 .ftile__line{ margin-top:var(--s-5); max-width:30ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; text-wrap:balance }
+body.c02 .ftile__cta{ margin-top:var(--s-6) }
+@media (min-width:860px){
+  body.c02 .ftile{ grid-template-columns:min(36%, 400px) minmax(0, 1fr); gap:clamp(40px, 6vw, 96px); align-items:center }
+  body.c02 .ftile__pic{ width:100% }
+}
+
+/* ---------- NEW VOICES: a centred call ---------- */
+body.c02 .voices{ padding-block:var(--section) }
+body.c02 .voices__in{ display:grid; justify-items:center; text-align:center }
+body.c02 .voices__mark{ width:clamp(44px, 4.4vw, 64px); height:auto; margin-bottom:var(--s-6); color:var(--ink) }
+body.c02 .voices__h{ margin-top:var(--s-4); font:200 clamp(52px, 15.5vw, 92px)/1 var(--font-display); letter-spacing:-.05em }
+body.c02 .voices__h span{ display:inline-block }
+body.c02 .voices__sub{ margin-top:var(--s-5); font-size:var(--t-lead); line-height:1.4; color:var(--ink-2) }
+body.c02 .voices__cta{ margin-top:var(--s-6) }
+@media (min-width:560px){ body.c02 .voices__h{ font-size:clamp(56px, 9.6vw, 152px) } }
+
+/* ---------- FOOTER: minimal; the last 80px stay clear for the review bar ---------- */
+body.c02 .foot{ border-top:1px solid var(--line); padding-block:var(--s-7) calc(80px + var(--s-5)); font:400 var(--t-small)/1.5 var(--font-text); color:var(--mute) }
+body.c02 .foot__top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-3) var(--s-6) }
+body.c02 .foot__line{ font:200 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.03em; color:var(--ink) }
+body.c02 .foot__links{ display:flex; flex-wrap:wrap; gap:0 var(--s-5) }
+body.c02 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; color:var(--mute); transition:color var(--dur-2) }
+body.c02 .foot__links a:hover{ color:var(--ink) }
+body.c02 .foot__base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-6); margin-top:var(--s-5); padding-top:var(--s-5); border-top:1px solid var(--line) }

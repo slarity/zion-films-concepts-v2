@@ -1,0 +1,325 @@
+/* ==========================================================================
+   ZION FILMS · Concept 03 · "Feature"
+   Editorial, like a film magazine feature. One 12-column grid, used asymmetrically: nothing is centred.
+   Columns 1 to 3 are the margin (huge light numerals hang there), columns 4 to 12 carry the story,
+   columns 9 to 12 are the picture column. Hairline rules, captions, stills placed off the main axis.
+   White page, ink type, two paper blocks. Colours come only from tokens.css.
+   Every rule is scoped under body.c03. Default CSS is the final state (the page reads with JS off).
+   ========================================================================== */
+body.c03{ --nav-h:64px; --overlap:clamp(104px, 11vw, 176px); --hair:var(--line) }
+
+/* ---------- system: the grid, ink rules, hairlines, captions ---------- */
+body.c03 .g12{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter) }
+body.c03 .rule{ display:block; grid-column:1 / -1; height:1px; background:var(--ink); transform-origin:0 50% }
+body.c03 .kick{ color:var(--ink) }
+body.c03 [data-split] > div{ padding-bottom:.16em; margin-bottom:-.16em }   /* room for descenders inside the line masks */
+body.c03 .ph{ place-items:end start; padding:var(--s-4); text-align:left }
+
+body.c03 .cap{ display:flex; align-items:baseline; gap:var(--s-4); margin-top:var(--s-3); padding-top:var(--s-3); border-top:1px solid var(--hair);
+  font:400 13px/1.45 var(--font-text); color:var(--mute) }
+body.c03 .cap b{ flex:none; min-width:5.5em; font:500 11px/1.45 var(--font-text); letter-spacing:.12em; text-transform:uppercase; color:var(--ink) }
+body.c03 .cap--pull{ display:grid; gap:var(--s-2) }
+body.c03 .cap--pull span{ font:300 clamp(22px, 2.5vw, 38px)/1.08 var(--font-display); letter-spacing:-.03em; color:var(--ink) }
+
+/* ---------- nav: a thin masthead ---------- */
+body.c03 .nav{ position:fixed; top:0; left:0; right:0; z-index:60; height:var(--nav-h); background:color-mix(in srgb, var(--white) 88%, transparent);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid transparent; transition:border-color var(--dur-3) var(--ease-out) }
+body.c03 .nav.is-scrolled{ border-bottom-color:var(--line) }
+body.c03 .nav__in{ display:flex; align-items:center; gap:var(--s-6); height:100% }
+body.c03 .nav__logo{ display:inline-flex; align-items:center; min-height:44px; margin-right:auto }
+body.c03 .nav__logo svg{ width:auto; height:20px }
+body.c03 .nav__links{ display:flex; gap:var(--s-6) }
+body.c03 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 13px/1 var(--font-text); color:var(--ink-2); transition:color var(--dur-2) var(--ease-out) }
+body.c03 .nav__links a:hover{ color:var(--key-text) }
+body.c03 .nav .lang{ padding-left:var(--s-5); background:linear-gradient(var(--line), var(--line)) 0 50% / 1px 16px no-repeat }
+
+/* ---------- hero ---------- */
+body.c03 .hero{ position:relative; z-index:2; padding-top:calc(var(--nav-h) + var(--s-5)) }
+body.c03 .issue{ grid-column:1 / -1; display:flex; justify-content:space-between; gap:var(--s-4); padding-block:var(--s-3); border-block:1px solid var(--line); color:var(--ink) }
+body.c03 .hero__title{ grid-column:1 / span 8; grid-row:2; margin-top:clamp(40px, 5.2vw, 84px); font:200 clamp(88px, 15vw, 236px)/.9 var(--font-display); letter-spacing:-.05em }
+body.c03 .hero__title b{ font-weight:500; white-space:nowrap }
+body.c03 .hero__stand{ grid-column:1 / span 6; grid-row:3; max-width:27ch; margin-top:clamp(28px, 3.4vw, 56px); padding-bottom:clamp(56px, 6.4vw, 104px);
+  font:400 var(--t-lead)/1.42 var(--font-text); color:var(--ink-2); text-wrap:pretty }
+body.c03 .hero__pic{ grid-column:9 / -1; grid-row:2 / span 2; align-self:end; margin-bottom:calc(-1 * var(--overlap)) }   /* hangs into the paper block below */
+body.c03 .hero__pic .frame{ aspect-ratio:4 / 5 }
+
+/* ---------- contents (paper block 1) ---------- */
+body.c03 .toc{ --hair:color-mix(in oklch, var(--ink) 15%, var(--paper)); position:relative; z-index:1; padding-block:clamp(72px, 9vw, 144px); background:var(--paper) }
+body.c03 .toc__line{ grid-column:1 / span 8; font:200 clamp(40px, 6vw, 96px)/1 var(--font-display); letter-spacing:-.045em }
+body.c03 .toc__line span{ display:block }
+body.c03 .toc__line b{ font-weight:500 }
+body.c03 .toc__stand{ grid-column:1 / span 6; max-width:27ch; margin-top:clamp(20px, 2.4vw, 40px); font:400 var(--t-lead)/1.42 var(--font-text); color:var(--ink-2); text-wrap:pretty }
+body.c03 .toc__label{ grid-column:1 / span 2; margin-top:clamp(56px, 7vw, 112px); padding-top:var(--s-5); color:var(--ink) }
+body.c03 .index{ grid-column:3 / span 6; margin-top:clamp(56px, 7vw, 112px); border-top:1px solid var(--ink) }
+body.c03 .index a{ display:grid; grid-template-columns:2.6em minmax(0, 1fr) auto auto; align-items:baseline; column-gap:var(--s-4); min-height:60px; padding-block:var(--s-4); border-bottom:1px solid var(--hair) }
+body.c03 .index__n{ font:500 11px/1 var(--font-text); letter-spacing:.12em; color:var(--mute) }
+body.c03 .index__t{ font:300 clamp(20px, 2vw, 28px)/1.1 var(--font-display); letter-spacing:-.025em; transition:color var(--dur-2) var(--ease-out) }
+body.c03 .index__s{ font:400 13px/1.2 var(--font-text); color:var(--mute); text-align:right }
+body.c03 .index__a{ font:400 14px/1 var(--font-text); transition:transform var(--dur-3) var(--ease-out) }
+body.c03 .index a:hover .index__t{ color:var(--key-text) }
+body.c03 .index a:hover .index__a{ transform:translateY(4px) }
+
+/* ---------- chapters: numeral in the margin, story in columns 4 to 12 ---------- */
+body.c03 .ch{ padding-block:var(--section) }
+body.c03 .ch__num{ grid-column:1 / span 3; grid-row:2; align-self:start; position:sticky; top:calc(var(--nav-h) + var(--s-2)); margin:calc(var(--s-5) - .03em) 0 0 -.06em;
+  font:200 clamp(112px, 17vw, 272px)/.8 var(--font-display); letter-spacing:-.06em; white-space:nowrap }
+body.c03 .ch__num.is-split{ letter-spacing:0 }
+body.c03 .ch__num .d{ display:inline-block; overflow:clip; vertical-align:top; margin-right:-.06em }
+body.c03 .ch__num .d span{ display:block }
+body.c03 .ch__body{ grid-column:4 / -1; grid-row:2; display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); column-gap:var(--gutter); align-content:start; padding-top:var(--s-5) }
+body.c03 .ch__kicker{ grid-column:1 / -1; display:flex; justify-content:space-between; gap:var(--s-4) }
+body.c03 .ch__title{ grid-column:1 / -1; margin-top:clamp(20px, 2.4vw, 40px); font:200 clamp(48px, 9.2vw, 144px)/.98 var(--font-display); letter-spacing:-.045em }
+body.c03 .ch--03 .ch__title{ max-width:5.3em }
+
+body.c03 .ch__still{ grid-column:1 / -1; margin-top:clamp(32px, 4.6vw, 72px) }
+body.c03 .ch__play{ position:relative; display:block }
+body.c03 .ch__play .frame{ aspect-ratio:2 / 1 }
+body.c03 .play{ position:absolute; left:var(--s-4); bottom:var(--s-4); display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 18px 0 16px; border-radius:var(--r-pill);
+  background:var(--white); color:var(--ink); font:500 13px/1 var(--font-text); transition:transform var(--dur-3) var(--ease-out) }
+body.c03 .play svg{ width:9px; height:auto }
+body.c03 .ch__play:hover .play{ transform:translateY(-4px) }
+
+body.c03 .ch__note{ grid-column:1 / span 4; margin-top:clamp(40px, 5vw, 80px) }
+body.c03 .ch__line{ max-width:11em; font:300 clamp(26px, 2.5vw, 38px)/1.1 var(--font-display); letter-spacing:-.03em }
+body.c03 .ch__line .dot{ display:inline-block; width:.3em; height:.3em; margin-right:.36em; vertical-align:.14em }
+body.c03 .ch__sub{ margin-top:var(--s-3); font-size:15px; color:var(--mute) }
+body.c03 .ch__note .btn{ margin-top:var(--s-6) }
+
+body.c03 .credits{ grid-column:6 / -1; margin:clamp(40px, 5vw, 80px) 0 0; border-top:1px solid var(--ink) }
+body.c03 .credits > div{ display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); column-gap:var(--s-4); align-items:baseline; padding-block:11px; border-bottom:1px solid var(--hair) }
+body.c03 .credits dt{ font:500 11px/1.5 var(--font-text); letter-spacing:.1em; text-transform:uppercase; color:var(--mute) }
+body.c03 .credits dd{ font:400 15px/1.45 var(--font-text); color:var(--ink) }
+
+/* 02: the placeholder takes the picture column, the notes and the table sit to its left */
+body.c03 .ch--02 .ch__ph{ grid-column:6 / -1; grid-row:3 / span 2; aspect-ratio:4 / 5; margin-top:clamp(40px, 5vw, 80px) }
+body.c03 .ch--02 .ch__note{ grid-row:3; align-self:start }
+body.c03 .ch--02 .credits{ grid-column:1 / span 4; grid-row:4; align-self:end; margin-top:var(--s-7) }
+
+/* 03: the three firsts as an index */
+body.c03 .firsts{ grid-column:1 / -1; margin-top:clamp(40px, 5vw, 80px); border-top:1px solid var(--ink) }
+body.c03 .firsts li{ display:grid; grid-template-columns:repeat(9, minmax(0, 1fr)); column-gap:var(--gutter); align-items:baseline; padding-block:clamp(20px, 2.2vw, 32px); border-bottom:1px solid var(--hair) }
+body.c03 .firsts__name{ grid-column:1 / span 4; font:300 clamp(24px, 2.5vw, 38px)/1.08 var(--font-display); letter-spacing:-.03em }
+body.c03 .firsts__what{ grid-column:5 / span 3; font-size:15px; line-height:1.45; color:var(--ink-2) }
+body.c03 .firsts__film{ grid-column:8 / -1; text-align:right; color:var(--ink) }
+
+/* ---------- picture and caption pairs, off the main axis ---------- */
+body.c03 .pairs .g12{ align-items:start }
+body.c03 .pair--a{ grid-column:9 / -1; grid-row:1 }
+body.c03 .pair--a .frame{ aspect-ratio:4 / 3 }
+body.c03 .pair--b{ grid-column:2 / span 6; grid-row:1; margin-top:clamp(120px, 17vw, 264px) }
+body.c03 .pair--b .frame{ aspect-ratio:16 / 9 }
+body.c03 .pair--c{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); align-items:end }
+body.c03 .pair--c .frame{ grid-column:1 / span 7; aspect-ratio:2 / 1 }
+body.c03 .pair--c .cap{ grid-column:9 / -1; margin-top:0 }
+
+/* ---------- profile (paper block 2): the partners ---------- */
+body.c03 .profile{ --fg:var(--ink); --fg-2:var(--ink-2); --fg-mute:var(--mute); --rule:var(--hair) }
+body.c03 .profile{ --hair:color-mix(in oklch, var(--ink) 15%, var(--paper)); padding-block:var(--section); background:var(--paper) }
+body.c03 .profile__tag{ grid-column:1 / -1; padding-top:var(--s-5) }
+body.c03 .profile__head{ grid-column:1 / -1; margin-top:clamp(20px, 2.4vw, 40px); font:200 clamp(48px, 9.2vw, 144px)/.98 var(--font-display); letter-spacing:-.045em }
+body.c03 .profile .duo{ grid-column:1 / -1; margin-top:clamp(40px, 5vw, 80px) }
+body.c03 .profile .ph{ place-items:center; text-align:center; background:color-mix(in oklch, var(--ink) 7%, var(--paper)) }
+
+
+/* ---------- Round 3 · the partners: founder first (left, wider), her partner second (right); stacked on phones, founder on top ---------- */
+/* her own Netflix series sits in her profile: it is a May6 Entertainment title, not a Zion Films one */
+@media (min-width:900px){
+}
+
+/* ---------- new voices: a ruled notice ---------- */
+body.c03 .notice{ padding-block:var(--section) }
+body.c03 .notice__tag{ grid-column:1 / span 3; padding-top:var(--s-2) }
+body.c03 .notice__box{ grid-column:4 / -1; padding:clamp(28px, 4.4vw, 72px); border:1px solid var(--ink); box-shadow:inset 0 0 0 6px var(--white), inset 0 0 0 7px var(--line) }
+body.c03 .notice__title{ max-width:5.4em; margin-top:var(--s-5); font:200 clamp(44px, 7.4vw, 116px)/.98 var(--font-display); letter-spacing:-.045em }
+body.c03 .notice__foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-5); margin-top:clamp(40px, 6vw, 96px); padding-top:var(--s-5); border-top:1px solid var(--line) }
+body.c03 .notice__foot p{ max-width:22ch; font-size:var(--t-lead); line-height:1.35; color:var(--ink-2) }
+
+/* ---------- footer: editorial columns ---------- */
+body.c03 .foot{ padding-bottom:80px }
+body.c03 .foot__lead{ grid-column:1 / span 4; padding-top:var(--s-6) }
+body.c03 .foot__mark{ width:auto; height:28px }
+body.c03 .foot__line{ margin-top:var(--s-5); font:200 clamp(34px, 4.6vw, 72px)/1 var(--font-display); letter-spacing:-.04em }
+body.c03 .foot__addr{ grid-column:6 / span 3; padding-top:calc(var(--s-6) + 10px); font-size:14px; line-height:1.5; color:var(--ink-2) }
+body.c03 .foot__links{ padding-top:var(--s-5); font:400 14px/1 var(--font-text) }
+body.c03 .foot__links--a{ grid-column:9 / span 2 }
+body.c03 .foot__links--b{ grid-column:11 / span 2 }
+body.c03 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; transition:color var(--dur-2) var(--ease-out) }
+body.c03 .foot__links a:hover{ color:var(--key-text) }
+body.c03 .foot__base{ grid-column:1 / -1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-5); margin-top:clamp(56px, 8vw, 128px); padding-top:var(--s-4); border-top:1px solid var(--line);
+  font-size:13px; color:var(--mute) }
+
+/* ---------- tablet: the credit tables stack label over value ---------- */
+@media (min-width:760px) and (max-width:1099px){
+  body.c03 .credits > div{ grid-template-columns:minmax(0, 1fr); row-gap:2px }
+}
+
+/* ---------- phones: one column, numerals lead each chapter, pictures keep their offsets ---------- */
+@media (max-width:759px){
+  body.c03{ --overlap:112px }
+  body.c03 .g12{ display:block }
+  body.c03 .nav__links{ display:none }
+  body.c03 .nav .lang{ padding-left:0; background:none }
+
+  body.c03 .hero__title{ margin-top:var(--s-7); font-size:clamp(56px, 21vw, 160px) }
+  body.c03 .hero__stand{ max-width:23ch; margin-top:var(--s-5); padding-bottom:0 }
+  body.c03 .hero__pic{ width:76%; margin-top:var(--s-7); margin-left:auto }
+
+  body.c03 .toc{ padding-top:calc(var(--overlap) + var(--s-8)) }
+  body.c03 .toc__line{ font-size:clamp(34px, 10.4vw, 72px) }
+  body.c03 .toc__label{ margin-top:var(--s-8); padding-top:0 }
+  body.c03 .index{ margin-top:var(--s-4) }
+
+  body.c03 .ch__num{ position:static; margin-top:var(--s-5); font-size:clamp(112px, 36vw, 240px) }
+  body.c03 .ch__body{ display:block; padding-top:var(--s-6) }
+  body.c03 .ch__title{ font-size:clamp(46px, 13.5vw, 104px) }
+  body.c03 .ch__still{ margin-inline:calc(-1 * var(--gutter)) }   /* the wide still runs edge to edge */
+  body.c03 .ch__play .frame{ aspect-ratio:16 / 10 }
+  body.c03 .ch__still .cap{ margin-inline:var(--gutter) }
+  body.c03 .ch__note{ margin-top:var(--s-7) }
+  body.c03 .credits{ margin-top:var(--s-7) }
+  body.c03 .ch--02 .ch__ph{ width:76%; margin-top:var(--s-7); margin-left:auto }
+  body.c03 .firsts li{ display:block }
+  body.c03 .firsts li span{ display:block }
+  body.c03 .firsts__what{ margin-top:var(--s-2) }
+  body.c03 .firsts__film{ margin-top:var(--s-3); text-align:left }
+
+  body.c03 .pair--a{ width:70%; margin-left:auto }
+  body.c03 .pair--b{ width:88%; margin-top:var(--s-9) }
+  body.c03 .pair--c{ display:block }
+  body.c03 .pair--c .frame{ aspect-ratio:16 / 10 }
+  body.c03 .pair--c .cap{ margin-top:var(--s-3) }
+
+  body.c03 .profile__tag{ padding-top:var(--s-5) }
+  body.c03 .profile__head{ font-size:clamp(46px, 13.5vw, 104px) }
+
+  body.c03 .notice__box{ margin-top:var(--s-4); padding:var(--s-6) var(--s-5) }
+  body.c03 .notice__title{ font-size:clamp(40px, 13vw, 96px) }
+
+  body.c03 .foot__addr{ padding-top:var(--s-7) }
+  body.c03 .foot__links{ display:flex; flex-wrap:wrap; gap:0 var(--s-6); padding-top:var(--s-3) }
+  body.c03 .foot__links--b{ padding-top:0 }
+}
+@media (max-width:479px){
+  body.c03 .issue span + span{ display:none }
+}
+
+/* closing line: no one-word last line on phones */
+body.c03 .foot__line{text-wrap:balance}
+
+/* ---------- Round 4 · the partners at equal weight: two equal columns, same picture size, same name size, three posters each ---------- */
+body.c03 .duo{ display:grid; gap:var(--s-8) }
+body.c03 .duo article{ display:grid; gap:var(--s-6); align-content:start; justify-items:start; min-width:0 }
+body.c03 .duo__two{ padding-top:var(--s-8); border-top:1px solid var(--rule) }
+body.c03 .duo__head{ display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:var(--s-5) }
+body.c03 .duo__pic{ width:clamp(88px, 9vw, 132px) }
+body.c03 .duo__pic .frame{ aspect-ratio:1 }
+body.c03 .duo__name{ margin-top:var(--s-3); font:300 clamp(26px, 2.9vw, 44px)/1.04 var(--font-display); letter-spacing:-.04em; text-wrap:balance }
+body.c03 .duo__role{ margin-top:var(--s-3); font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+body.c03 .duo__text{ display:grid; gap:var(--s-4); align-content:start }
+body.c03 .duo__lead{ max-width:40ch; font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg); text-wrap:pretty }
+body.c03 .duo__body{ max-width:52ch; color:var(--fg-2); text-wrap:pretty }
+body.c03 .duo__line{ max-width:34ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c03 .duo__posters{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-4); width:100%; max-width:460px }
+body.c03 .duo__posters li{ display:grid; align-content:start }
+body.c03 .duo__posters .frame{ aspect-ratio:2/3 }
+body.c03 .duo__posters span{ margin-top:var(--s-3); font:500 12px/1.3 var(--font-text); letter-spacing:.08em; font-variant-numeric:tabular-nums; color:var(--fg-mute) }
+body.c03 .duo__posters b{ margin-top:4px; font:400 var(--t-small)/1.3 var(--font-text); color:var(--fg); text-wrap:balance }
+@media (min-width:900px){
+  body.c03 .duo{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:repeat(4, auto); column-gap:0; row-gap:var(--s-6) }
+  body.c03 .duo article{ grid-row:1 / span 4; grid-template-rows:subgrid; row-gap:var(--s-6) }
+  body.c03 .duo__one{ padding-right:clamp(28px, 4vw, 72px) }
+  body.c03 .duo__two{ padding-top:0; border-top:0; padding-left:clamp(28px, 4vw, 72px); border-left:1px solid var(--rule) }
+}
+
+/* ---------- #Love on Netflix: the founder's Netflix series. The trailer card is shown whole (16:9), never cropped ---------- */
+body.c03 .nf{ padding-block:var(--section) }
+body.c03 .nf__in{ display:grid; gap:var(--s-6); align-items:center; width:100% }
+body.c03 .nf__media{ position:relative; display:block }
+body.c03 .nf__media .frame{ aspect-ratio:16/9 }
+body.c03 .nf__play{ position:absolute; right:clamp(12px, 2vw, 24px); bottom:clamp(12px, 2vw, 24px); display:grid; place-items:center; width:clamp(44px, 4.4vw, 64px); aspect-ratio:1; border-radius:50%; background:var(--white); color:var(--ink); transition:transform var(--dur-3) var(--ease-out) }
+body.c03 .nf__play svg{ width:22%; height:auto; margin-left:6%; fill:currentColor }
+body.c03 .nf__media:hover .nf__play{ transform:scale(1.1) }
+body.c03 .nf__title{ margin-top:var(--s-4); font:200 clamp(52px, 7.2vw, 120px)/.98 var(--font-display); letter-spacing:-.045em; color:var(--fg) }
+body.c03 .nf__lead{ margin-top:var(--s-5); font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg) }
+body.c03 .nf__credits{ margin-top:var(--s-3); max-width:44ch; color:var(--fg-2); text-wrap:pretty }
+body.c03 .nf__cta{ margin-top:var(--s-6) }
+body.c03 .nf__cta svg{ width:10px; height:auto; fill:currentColor }
+@media (min-width:900px){
+  body.c03 .nf__in{ grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(32px, 5vw, 88px) }
+}
+
+/* ---------- Round 5 · bigger portraits, sister concerns, Netflix links, small hover and reveal touches ---------- */
+body.c03 .duo__pic{ width:clamp(112px, 13vw, 190px) }
+body.c03 .duo__pic .frame > img, body.c03 .duo__posters .frame > img, body.c03 .nf__media .frame > img{ transition:transform .9s var(--ease-out) }
+body.c03 .duo__head:hover .duo__pic .frame > img{ transform:scale(1.05) }
+body.c03 .duo__posters{ list-style:none }
+body.c03 .duo__posters a{ display:grid; align-content:start; color:inherit; text-decoration:none; transition:transform var(--dur-3) var(--ease-out) }
+body.c03 .duo__posters a:hover{ transform:translateY(-6px) }
+body.c03 .duo__posters a:hover .frame > img{ transform:scale(1.05) }
+body.c03 .nf__media:hover .frame > img{ transform:scale(1.03) }
+body.c03 .nf__cta, body.c03 .btns{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) }
+body.c03 .ext__a{ display:inline-block; transition:transform var(--dur-3) var(--ease-out) }
+body.c03 .ext:hover .ext__a{ transform:translate(3px, -3px) }
+body.c03 .kin{ display:grid; gap:var(--s-5); margin-top:var(--s-8); padding:clamp(20px, 3vw, 40px); border:1px solid var(--rule); border-radius:var(--r-1) }
+body.c03 .kin__line{ max-width:30ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c03 .kin__list{ display:grid; gap:var(--s-4); list-style:none }
+body.c03 .kin__list li{ display:grid; gap:6px; padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c03 .kin__list b{ font:400 var(--t-lead)/1.2 var(--font-text); color:var(--fg) }
+body.c03 .kin__list span{ font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+@media (min-width:900px){
+  body.c03 .kin{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:end; column-gap:clamp(32px, 5vw, 88px) }
+  body.c03 .kin > .label{ grid-column:1 / -1 }
+  body.c03 .kin__list{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-6) }
+}
+body.c03 .profile .kin{ grid-column:1 / -1 }
+body.c03 .ch__note .btns .btn{ margin-top:0 }
+body.c03 .ch__note .btns{ margin-top:var(--s-6) }
+
+/* ---------- Round 6 · sister companies as a quiet row of three names (no statement); Netflix button first, in Netflix red ---------- */
+body.c03 .kin{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-4); align-items:start; margin-top:var(--s-8); padding:clamp(18px, 2.4vw, 28px) clamp(20px, 3vw, 40px) }
+body.c03 .kin__list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:0 }
+body.c03 .kin__list li{ padding-block:var(--s-4) 0; margin-top:var(--s-4) }
+body.c03 .kin__list li:first-child{ margin-top:0 }
+body.c03 .kin__list b{ font:400 clamp(18px, 1rem + .4vw, 22px)/1.2 var(--font-text) }
+@media (min-width:700px){
+  body.c03 .kin{ grid-template-columns:minmax(0, 1fr) }
+  body.c03 .kin__list{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-6) }
+  body.c03 .kin__list li{ margin-top:0 }
+}
+
+/* ---------- Round 7 · partners, lighter: picture beside the words, calmer type sizes, posters across the full column ---------- */
+body.c03 .duo{ row-gap:var(--s-5) }
+body.c03 .duo article{ row-gap:var(--s-5) }
+body.c03 .duo__pic{ width:clamp(104px, 28vw, 132px) }
+body.c03 .duo__name{ font:300 clamp(24px, 2.2vw, 34px)/1.08 var(--font-display); letter-spacing:-.03em }
+body.c03 .duo__text{ gap:var(--s-3) }
+body.c03 .duo__lead{ max-width:46ch; font:400 clamp(16px, .95rem + .2vw, 18px)/1.5 var(--font-text) }
+body.c03 .duo__body{ max-width:52ch; font-size:15px; line-height:1.6 }
+body.c03 .duo__line{ max-width:34ch; margin-top:var(--s-2); padding-left:var(--s-4); border-left:1px solid var(--rule); font:300 clamp(18px, 1rem + .35vw, 21px)/1.32 var(--font-display); letter-spacing:-.015em }
+body.c03 .duo__posters{ max-width:none; gap:var(--s-3) }
+body.c03 .duo__on{ margin-top:6px; font:500 12px/1.3 var(--font-text); font-style:normal; color:var(--fg-mute); transition:color var(--dur-2) }
+body.c03 .duo__posters a:hover .duo__on{ color:var(--fg) }
+@media (min-width:900px){
+  body.c03 .duo article{ grid-template-columns:clamp(140px, 13.5vw, 196px) minmax(0, 1fr); column-gap:clamp(20px, 2.4vw, 36px) }
+  body.c03 .duo__head{ display:contents }
+  body.c03 .duo__pic{ grid-column:1; grid-row:1 / span 2; width:100%; align-self:start }
+  body.c03 .duo__head > div{ grid-column:2; grid-row:1; align-self:end }
+  body.c03 .duo__text{ grid-column:2; grid-row:2 }
+  body.c03 .duo__posters{ grid-column:1 / -1; grid-row:3; margin-top:var(--s-3) }
+  body.c03 .duo__cta{ grid-column:1 / -1; grid-row:4 }
+}
+
+/* ---------- Round 8: Still 04 now sits above the dark #Love block, so it needs its own room below ---------- */
+body.c03 .pairs--b{ padding-bottom:var(--section) }
+
+/* ---------- Star rows and the #Love poster ---------- */
+body.c03 .nf__media .frame{ aspect-ratio:2/3 }
+body.c03 .nf__media{ width:min(100%, 46vw, 300px) }
+body.c03 .nf__in, body.c03 .nf__text{ min-width:0 }
+body.c03 .nf__text .stars{ margin-top:var(--s-5) }
+@media (min-width:900px){
+  body.c03 .nf__in{ grid-template-columns:auto minmax(0, 1fr); justify-content:center }
+  body.c03 .nf__media{ width:clamp(260px, 30vw, 440px) }
+}
+body.c03 .ch__note .stars{ margin-top:var(--s-6) }
+@media (min-width:760px){ body.c03 .ch__note .stars{ margin-left:-10px } }

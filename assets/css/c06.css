@@ -1,0 +1,193 @@
+/* ==========================================================================
+   ZION FILMS · CONCEPT 06 · THE ROAD                    "Follow the story."
+   White and airy. One thin line in --key runs down the page (the Z in the logo
+   is a road) and every section is a stop on it: a dot, a small label, a large light title.
+   Signature: the line draws itself as you scroll and each stop lights up as it arrives.
+
+   Colours come only from tokens.css. Every rule is scoped under body.c06.
+   Page order: start · With Love · Kamal Sridevi · new talent · founder · new voices · footer
+
+   Layout variables (all on body):
+   --spine  x of the road      (near the left edge; 15.5% of the page from 1000px up)
+   --lead   x where content starts, to the right of the road
+   --edge   right margin
+   Each stop sets --t, the size of its first line, so its dot and label sit on that line's centre.
+   ========================================================================== */
+body.c06{
+  --bg:var(--white); --fg:var(--ink); --fg-2:var(--ink-2); --fg-mute:var(--mute); --rule:var(--line); --accent:var(--key); --on-accent:var(--on-key);
+  --nav-h:64px; --logo-h:22px;
+  --spine:clamp(18px, 4.4vw, 40px);
+  --lead:calc(var(--spine) + clamp(24px, 4.6vw, 44px));
+  --edge:clamp(16px, 4vw, 40px);
+  --pad:calc(var(--section) / 2);
+  --top-hero:calc(var(--nav-h) + clamp(28px, 6vw, 72px));
+  --line-top:calc(var(--top-hero) + 7px);
+  background:var(--white); color:var(--ink);
+}
+body.c06 [data-split] > div{ padding-bottom:.16em; margin-bottom:-.16em }   /* line masks: keep descenders whole */
+body.c06 .btn svg{ flex:none }
+body.c06 .btn .arrow{ width:14px }
+body.c06 .chip--next .dot{ background:var(--white); box-shadow:inset 0 0 0 1.5px var(--status-next) }
+
+/* ---------- Nav: the logo sits on the road ---------- */
+body.c06 .nav{ position:fixed; inset:0 0 auto 0; z-index:60; height:var(--nav-h); transition:background-color var(--dur-3) var(--ease-out), box-shadow var(--dur-3) var(--ease-out) }
+body.c06 .nav.is-scrolled{ background:color-mix(in srgb, var(--white) 86%, transparent); -webkit-backdrop-filter:saturate(160%) blur(16px); backdrop-filter:saturate(160%) blur(16px); box-shadow:0 1px 0 var(--line) }
+body.c06 .nav__in{ display:flex; align-items:center; gap:var(--s-6); height:100%; max-width:1600px; margin-inline:auto; padding-inline:var(--edge) }
+body.c06 .nav__logo{ display:inline-flex; align-items:center; min-height:44px; margin-right:auto }
+body.c06 .nav__logo svg{ flex:none; height:var(--logo-h); width:auto }
+body.c06 .nav__links{ display:none; align-items:center; gap:clamp(20px, 2.6vw, 40px) }
+body.c06 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 14px/1 var(--font-text); color:var(--ink-2); transition:color var(--dur-2) }
+body.c06 .nav__links a:hover{ color:var(--key-text) }
+
+/* ---------- The road: a faint track, the drawn line on top, a marker at its tip ---------- */
+body.c06 .road{ position:relative; max-width:1600px; margin-inline:auto }
+body.c06 .road__line{ position:absolute; z-index:1; top:var(--line-top); bottom:0; left:calc(var(--spine) - 20px); width:40px; pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom, var(--black) calc(100% - 220px), transparent); mask-image:linear-gradient(to bottom, var(--black) calc(100% - 220px), transparent) }
+body.c06 .road__line::before{ content:""; position:absolute; top:0; bottom:0; left:50%; width:1px; margin-left:-.5px; background:var(--line) }
+body.c06 .road__ink{ position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; transform-origin:50% 0 }
+body.c06 .road__draw{ position:absolute; inset:0; background:var(--key); transform-origin:50% 0 }
+body.c06 .road__tip{ display:none; position:absolute; top:0; left:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:var(--r-pill); background:var(--key); box-shadow:0 0 0 5px color-mix(in srgb, var(--key) 18%, transparent) }
+body.c06.is-live .road__tip{ display:block }
+
+/* ---------- A stop: dot on the road, small label, then the content ---------- */
+body.c06 .stop{ --top:var(--pad); position:relative; padding:var(--top) var(--edge) var(--pad) var(--lead) }
+body.c06 .stop__dot{ position:absolute; z-index:2; top:calc(var(--top) + var(--dot-y, 1px)); left:var(--spine); width:13px; height:13px; margin-left:-6.5px; border-radius:var(--r-pill); background:var(--white); box-shadow:0 0 0 2px var(--key); transition:box-shadow var(--dur-3) var(--ease-out) }
+body.c06 .stop__dot::after{ content:""; position:absolute; inset:3px; border-radius:var(--r-pill); background:var(--key); transition:transform var(--dur-3) var(--ease-out) }
+body.c06 .stop__label{ margin-bottom:var(--s-4); color:var(--key-text); transition:color var(--dur-3) var(--ease-out) }
+body.c06 .stop__title{ margin-left:-.04em; font:200 var(--t)/1 var(--font-display); letter-spacing:-.045em }
+body.c06 .stop__title b{ font-weight:500 }
+/* With script on, stops wait hollow until the line reaches them (script adds .is-live to body, .is-on to each stop) */
+body.c06.is-live .stop:not(.is-on) .stop__dot{ box-shadow:0 0 0 2px var(--line) }
+body.c06.is-live .stop:not(.is-on) .stop__dot::after{ transform:scale(0) }
+body.c06.is-live .stop:not(.is-on) .stop__label{ color:var(--mute) }
+
+/* ---------- 1. Start ---------- */
+body.c06 .start{ --top:var(--top-hero); --t:clamp(52px, 16vw, 136px) }
+body.c06 .start__grid{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-6); margin-top:clamp(24px, 4.4vw, 64px) }
+body.c06 .start__pic{ order:-1 }
+body.c06 .start__pic .frame{ aspect-ratio:4 / 3 }
+body.c06 .start__text{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-5) }
+body.c06 .start__lead{ max-width:26ch; font:300 var(--t-lead)/1.3 var(--font-display); letter-spacing:-.01em; text-wrap:balance }
+body.c06 .start__more{ display:grid; justify-items:start; gap:var(--s-3) }
+body.c06 .go{ display:inline-flex; align-items:center; gap:var(--s-3); min-height:48px; font:500 15px/1 var(--font-text); color:var(--ink) }
+body.c06 .go__disc{ flex:none; display:grid; place-items:center; width:48px; height:48px; border-radius:var(--r-pill); box-shadow:inset 0 0 0 1px var(--ink); transition:background-color var(--dur-2), color var(--dur-2) }
+body.c06 .go__disc svg{ width:10px; height:auto; margin-left:2px }
+body.c06 .go:hover .go__disc{ background:var(--ink); color:var(--white) }
+
+/* ---------- 2 + 3. Film stops ---------- */
+body.c06 .film{ --t:clamp(44px, 12vw, 96px) }
+body.c06 .film__head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-4) var(--s-5) }
+body.c06 .film__state{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) var(--s-4) }
+body.c06 .film__grid{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-6); margin-top:clamp(24px, 4vw, 56px) }
+body.c06 .film__pic .frame, body.c06 .film__pic .ph{ aspect-ratio:16 / 9 }
+body.c06 .film__pic [data-trailer]{ cursor:pointer }
+body.c06 .film__play{ position:absolute; left:clamp(12px, 2vw, 24px); bottom:clamp(12px, 2vw, 24px); display:grid; place-items:center; width:56px; height:56px; border-radius:var(--r-pill); background:var(--white); color:var(--ink);
+  box-shadow:0 8px 24px color-mix(in srgb, var(--black) 22%, transparent); transition:transform var(--dur-3) var(--ease-out) }
+body.c06 .film__play svg{ width:11px; height:auto; margin-left:2px }
+body.c06 [data-trailer]:hover > .film__play{ transform:scale(1.08) }
+body.c06 .ph__in{ display:grid; justify-items:center; gap:var(--s-4) }
+body.c06 .ph__in svg{ height:clamp(36px, 5vw, 56px); width:auto; color:color-mix(in oklch, var(--ink) 26%, var(--white)) }
+body.c06 .film__road{ display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-4) }
+body.c06 .film__road .trip{ align-self:stretch }
+body.c06 .film__note{ font:400 var(--t-small)/1.4 var(--font-text); color:var(--mute) }
+body.c06 .film__grid--flip .film__pic{ order:-1 }
+
+/* The journey of one film: a small road of its own */
+body.c06 .trip{ display:grid; max-width:420px }
+body.c06 .trip li{ position:relative; display:flex; align-items:center; gap:var(--s-3); min-height:34px; padding-left:28px; font:400 15px/1.3 var(--font-text); color:var(--status-done) }
+body.c06 .trip li::before{ content:""; position:absolute; z-index:1; top:50%; left:2px; width:7px; height:7px; margin-top:-3.5px; border-radius:var(--r-pill); background:var(--key) }
+body.c06 .trip li::after{ content:""; position:absolute; top:50%; left:5px; width:1px; height:100%; background:var(--key) }
+body.c06 .trip li:last-child::after{ display:none }
+body.c06 .trip em{ margin-left:auto; font-style:normal; font-size:13px; font-weight:400; color:var(--mute); text-align:right }
+body.c06 .trip .tag{ display:inline-flex; align-items:center; height:20px; padding:0 8px; border-radius:var(--r-pill); font:600 10px/1 var(--font-text); letter-spacing:.1em; text-transform:uppercase }
+body.c06 .trip .is-now{ font-weight:500; color:var(--ink) }
+body.c06 .trip .is-now::before{ left:0; width:11px; height:11px; margin-top:-5.5px; background:var(--status-live); box-shadow:0 0 0 4px color-mix(in srgb, var(--key) 18%, transparent) }
+body.c06 .trip .is-now .tag{ background:var(--key); color:var(--on-key) }
+body.c06 .trip .is-next{ font-weight:500; color:var(--status-next) }
+body.c06 .trip .is-next::before{ left:0; width:11px; height:11px; margin-top:-5.5px; background:var(--white); box-shadow:inset 0 0 0 1.5px var(--status-next) }
+body.c06 .trip .is-next .tag{ box-shadow:inset 0 0 0 1px var(--status-next); color:var(--status-next) }
+body.c06 .trip .is-later::before{ background:var(--white); box-shadow:inset 0 0 0 1.5px color-mix(in oklch, var(--ink) 30%, var(--white)) }
+body.c06 .trip .is-ahead::after{ background:repeating-linear-gradient(to bottom, color-mix(in oklch, var(--ink) 30%, var(--white)) 0 3px, transparent 3px 7px) }
+
+body.c06 .credits{ display:flex; flex-wrap:wrap; gap:var(--s-4) clamp(24px, 4vw, 64px); margin:var(--s-6) 0 0; padding-top:var(--s-5); border-top:1px solid var(--line) }
+body.c06 .credits div{ display:grid; align-content:start; gap:6px }
+body.c06 .credits dt{ font:500 var(--t-label)/1.3 var(--font-text); letter-spacing:var(--track-label); text-transform:uppercase; color:var(--mute) }
+body.c06 .credits dd{ font:400 15px/1.4 var(--font-text); color:var(--ink) }
+
+/* ---------- 4. New talent ---------- */
+body.c06 .talent{ --t:clamp(38px, 10.4vw, 88px) }
+body.c06 .firsts{ margin-top:clamp(28px, 4.4vw, 64px); border-top:1px solid var(--line) }
+body.c06 .firsts li{ display:grid; gap:var(--s-2); padding-block:var(--s-5); border-bottom:1px solid var(--line) }
+body.c06 .firsts h3{ font:300 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.02em }
+body.c06 .firsts p{ color:var(--ink-2) }
+
+/* ---------- 5. Founder: where it began ---------- */
+body.c06 .founder{ --t:14px; --name:clamp(40px, 11vw, 88px) }
+body.c06 .founder__head{ display:grid; justify-items:start; gap:var(--s-4) }
+body.c06 .founder__name{ margin-left:-.04em; font:200 var(--name)/1 var(--font-display); letter-spacing:-.045em }
+body.c06 .founder__role{ font:500 var(--t-small)/1.4 var(--font-text); letter-spacing:.02em; color:var(--ink-2) }
+body.c06 .founder__grid{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-6); margin-top:clamp(28px, 4.4vw, 64px) }
+body.c06 .founder__pic{ width:100%; max-width:420px }
+body.c06 .founder__pic .frame{ aspect-ratio:4 / 5 }
+body.c06 .founder__text{ display:grid; justify-items:start; align-content:start; gap:var(--s-5) }
+body.c06 .founder__lead{ max-width:32ch; font:300 var(--t-lead)/1.4 var(--font-display); color:var(--ink) }
+body.c06 .founder__more{ max-width:52ch; color:var(--ink-2) }
+body.c06 .founder__close{ max-width:26ch; padding-left:var(--s-5); border-left:2px solid var(--key); font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.02em; color:var(--ink) }
+body.c06 .founder__text .btn{ margin-top:var(--s-3) }
+
+/* ---------- 6. New Voices: the road goes on ---------- */
+body.c06 .voices{ --t:clamp(46px, 13.6vw, 120px); padding-bottom:calc(var(--pad) + clamp(96px, 14vw, 200px)) }
+body.c06 .voices__row{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-5) var(--s-7); margin-top:clamp(28px, 4.4vw, 64px) }
+body.c06 .voices__lead{ font:300 var(--t-lead)/1.4 var(--font-display); color:var(--ink-2) }
+
+/* ---------- Footer: the road ends at the mountain ---------- */
+body.c06 .foot__in{ position:relative; max-width:1600px; margin-inline:auto; padding:0 var(--edge) calc(80px + var(--s-6)) var(--lead) }
+body.c06 .foot__mark{ --mark-h:28px; height:var(--mark-h); width:auto; margin-bottom:var(--s-5); color:var(--ink) }
+body.c06 .foot__line{ font:200 var(--t-h2)/1.05 var(--font-display); letter-spacing:-.04em }
+body.c06 .foot__links{ display:flex; flex-wrap:wrap; gap:0 clamp(20px, 3vw, 48px); margin-top:var(--s-8); padding-block:var(--s-3); border-block:1px solid var(--line) }
+body.c06 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 14px/1 var(--font-text); color:var(--ink-2); transition:color var(--dur-2) }
+body.c06 .foot__links a:hover{ color:var(--key-text) }
+body.c06 .foot__base{ display:flex; flex-direction:column; gap:var(--s-2); margin-top:var(--s-5); font:400 13px/1.5 var(--font-text); color:var(--mute) }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px){
+  body.c06 .start__pic .frame{ aspect-ratio:16 / 9 }
+  body.c06 .firsts li{ grid-template-columns:minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); align-items:baseline; gap:var(--s-5) }
+  body.c06 .firsts .label{ text-align:right }
+  body.c06 .foot__base{ flex-direction:row; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-6) }
+}
+@media (min-width: 760px){
+  body.c06 .nav__links{ display:flex }
+}
+
+/* ---------- Wide: the road moves in to 15.5% and the labels step out to its left ---------- */
+@media (min-width: 1000px){
+  body.c06{ --nav-h:72px; --logo-h:26px; --spine:clamp(150px, 15.5vw, 240px); --lead:calc(var(--spine) + clamp(40px, 4.4vw, 72px)); --edge:var(--gutter); --line-top:calc(var(--nav-h) - 14px) }
+  body.c06 .nav__in{ padding-left:calc(var(--spine) - var(--logo-h) * 1.0612) }   /* the mountain in the logo sits centred on the road */
+  body.c06 .stop{ --dot-y:calc(var(--t) / 2 - 6.5px) }
+  body.c06 .stop__label{ position:absolute; top:calc(var(--top) + var(--t) / 2 - 7px); right:calc(100% - var(--spine) + 26px); max-width:calc(var(--spine) - var(--gutter) - 26px); margin:0; text-align:right }
+
+  body.c06 .start{ --t:clamp(96px, 9.6vw, 160px) }
+  body.c06 .start__grid{ grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:clamp(32px, 4vw, 64px) }
+  body.c06 .start__pic{ order:0 }
+  body.c06 .start__pic .frame{ aspect-ratio:3 / 2 }
+  body.c06 .start__text{ justify-content:space-between }
+
+  body.c06 .film{ --t:clamp(64px, 6.6vw, 108px) }
+  body.c06 .film__grid{ grid-template-columns:minmax(0, 8fr) minmax(0, 4fr); gap:clamp(32px, 4vw, 64px) }
+  body.c06 .film__grid--flip{ grid-template-columns:minmax(0, 5fr) minmax(0, 7fr) }
+  body.c06 .film__grid--flip .film__pic{ order:0 }
+  body.c06 .film__road{ justify-content:space-between }
+
+  body.c06 .talent{ --t:clamp(58px, 6vw, 96px) }
+
+  body.c06 .founder{ --name:clamp(62px, 6.4vw, 104px) }
+  body.c06 .founder__grid{ grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:clamp(40px, 6vw, 96px) }
+
+  body.c06 .voices{ --t:clamp(80px, 8.2vw, 136px) }
+
+  body.c06 .foot__mark{ position:absolute; top:calc((var(--t-h2) * 1.05 - var(--mark-h)) / 2); left:var(--spine); margin:0 0 0 calc(var(--mark-h) * -1.04) }
+}
+@media (min-width: 1000px) and (max-height: 820px){
+  body.c06 .start__pic .frame{ aspect-ratio:16 / 9 }
+}

@@ -1,0 +1,148 @@
+/* ==========================================================================
+   CONCEPT 09 · NEW VOICES
+   Friendly and app-like: soft paper page, white rounded cards, key colour on
+   actions. Signature: the fanning card stack and the swipeable rows.
+   Tokens only; everything scoped to body.c09.
+   ========================================================================== */
+body.c09{ --rc:calc(var(--r-1) * 3); --rc-in:calc(var(--r-1) * 2); --pad:clamp(20px, 1rem + 1.2vw, 36px);
+  --sh:0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 14px 36px color-mix(in srgb, var(--ink) 8%, transparent);
+  --sh-up:0 2px 4px color-mix(in srgb, var(--ink) 8%, transparent), 0 24px 56px color-mix(in srgb, var(--ink) 14%, transparent);
+  --edge:max(var(--gutter), calc((100vw - var(--max)) / 2));
+  background:var(--paper); padding-bottom:80px }
+body.c09 b{ font-weight:500 }
+body.c09 .card{ border-radius:var(--rc); background:var(--white); box-shadow:var(--sh) }
+body.c09 .chip{ background:var(--paper); box-shadow:none; color:var(--ink-2) }
+body.c09 .chip--live{ background:var(--key-soft); color:var(--key-text) }
+body.c09 .dot--open{ background:none; box-shadow:inset 0 0 0 1.5px var(--key) }
+
+/* ---------- NAV: a floating pill ---------- */
+body.c09 .nav{ position:sticky; top:var(--s-3); z-index:50; padding-top:var(--s-3) }
+body.c09 .nav__pill{ display:flex; align-items:center; gap:var(--s-5); height:60px; padding:0 var(--s-5); border-radius:var(--r-pill);
+  background:color-mix(in srgb, var(--white) 88%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:var(--sh) }
+body.c09 .nav__logo{ display:flex; align-items:center; min-height:44px; margin-right:auto }
+body.c09 .nav__logo svg{ height:19px; width:auto }
+body.c09 .nav__links{ display:flex; gap:var(--s-2) }
+body.c09 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; padding:0 var(--s-4); border-radius:var(--r-pill); font:500 14px/1 var(--font-text); color:var(--ink-2);
+  transition:background-color var(--dur-2), color var(--dur-2) }
+body.c09 .nav__links a:hover{ background:var(--key-soft); color:var(--key-text) }
+body.c09 .lang{ padding:0 var(--s-3) }
+
+/* ---------- 1 · HERO ---------- */
+body.c09 .hero{ display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); align-items:center; gap:var(--s-7); min-height:calc(100svh - 84px); padding-block:var(--s-8) }
+body.c09 .hero__txt{ display:grid; justify-items:start; gap:var(--s-5) }
+body.c09 .hero__txt .chip{ background:var(--white) }
+body.c09 .hero__h{ font:200 var(--t-h1)/1 var(--font-display); letter-spacing:-.045em; text-wrap:balance }
+body.c09 .hero__h b{ display:block }
+body.c09 .hero__sub{ max-width:26ch; font-size:var(--t-lead); line-height:1.4; color:var(--ink-2) }
+body.c09 .hero__btns{ display:flex; flex-wrap:wrap; gap:var(--s-3) }
+body.c09 .btn--line{ background:var(--white) }
+body.c09 .tags{ display:flex; flex-wrap:wrap; gap:var(--s-2); margin-top:var(--s-3) }
+body.c09 .tags li{ display:inline-flex; align-items:center; height:36px; padding:0 var(--s-4); border-radius:var(--r-pill); background:var(--key-soft); color:var(--key-text); font:500 13px/1 var(--font-text) }
+
+/* the fanning stack: --fan (intro) and --spread (scroll) scale every card's offset and tilt */
+body.c09 .fan{ --fan:1; --spread:1; position:relative; aspect-ratio:5 / 4; width:100% }
+body.c09 .fan__card{ position:absolute; left:50%; top:50%; width:54%; margin:0; padding:var(--s-2) var(--s-2) 0; border-radius:var(--rc); background:var(--white); box-shadow:var(--sh-up);
+  transform:translate(-50%, -50%) translate(calc(var(--x) * var(--fan) * var(--spread)), calc(var(--y) * var(--fan) * var(--spread))) rotate(calc(var(--r) * var(--fan) * var(--spread)));
+  transition:scale var(--dur-3) var(--ease-out) }
+body.c09 .fan__card .frame{ aspect-ratio:4 / 3; border-radius:var(--rc-in) }
+body.c09 .fan__card figcaption{ display:flex; align-items:center; justify-content:space-between; gap:var(--s-3); height:44px; padding:0 var(--s-2); font:500 13px/1 var(--font-text); white-space:nowrap; overflow:hidden }
+body.c09 .fan__card figcaption span:last-child{ color:var(--mute); font-weight:400 }
+body.c09 .fan__card--a{ --x:-34%; --y:-18%; --r:-9deg; z-index:1 }
+body.c09 .fan__card--b{ --x:34%;  --y:-6%;  --r:7deg;  z-index:2 }
+body.c09 .fan__card--c{ --x:0%;   --y:20%;  --r:-2deg; z-index:3 }
+@media (hover:hover){ body.c09 .fan__card:hover{ scale:1.04; z-index:4 } }
+
+/* ---------- SECTION HEADS ---------- */
+body.c09 .films, body.c09 .firsts, body.c09 .pitch, body.c09 .founder, body.c09 .voices{ padding-top:var(--section) }
+body.c09 .films{ padding-top:var(--s-9) }
+body.c09 .sec{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--s-5); margin-bottom:var(--s-6) }
+body.c09 .sec > div:first-child{ display:grid; gap:var(--s-4) }
+body.c09 .h2{ font:200 var(--t-h2)/1.04 var(--font-display); letter-spacing:-.04em; text-wrap:balance }
+body.c09 .sec__note{ color:var(--ink-2) }
+body.c09 .sec__ctrl{ display:flex; gap:var(--s-2) }
+body.c09 .sec__ctrl[hidden]{ display:none }
+body.c09 .arrow{ display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:var(--white); box-shadow:var(--sh); font:500 16px/1 var(--font-text);
+  transition:transform var(--dur-2) var(--ease-out), background-color var(--dur-2), color var(--dur-2) }
+body.c09 .arrow:hover{ background:var(--key); color:var(--on-key); transform:scale(1.06) }
+
+/* ---------- 2 · FILMS: the swipe row ---------- */
+body.c09 .rail{ display:flex; gap:var(--s-5); overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scroll-padding-inline:var(--edge);
+  padding:var(--s-5) var(--edge) var(--s-8); scrollbar-width:none; -webkit-overflow-scrolling:touch }
+body.c09 .rail::-webkit-scrollbar{ display:none }
+body.c09 .film{ flex:0 0 clamp(280px, 82vw, 540px); display:flex; flex-direction:column; overflow:hidden; scroll-snap-align:start }
+body.c09 .film__pic{ display:block; flex:none; aspect-ratio:16 / 9 }
+body.c09 .film__pic.ph{ display:grid }
+body.c09 .film__body{ flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:var(--s-4); padding:var(--pad) }
+body.c09 .chips{ display:flex; flex-wrap:wrap; gap:var(--s-2) }
+body.c09 .film__title{ font:300 var(--t-h2)/1 var(--font-display); letter-spacing:-.04em }
+body.c09 .credits{ display:grid; gap:var(--s-2); width:100%; font-size:15px; line-height:1.4 }
+body.c09 .credits div{ display:grid; grid-template-columns:116px minmax(0, 1fr); gap:var(--s-3) }
+body.c09 .credits dt{ color:var(--mute) }
+body.c09 .film__note{ color:var(--mute); font-size:15px }
+body.c09 .film .btn{ margin-top:auto }
+body.c09 .film__body > .film__note{ margin-top:auto; min-height:52px; display:flex; align-items:center }
+body.c09 .film--you{ align-items:flex-start; justify-content:flex-end; gap:var(--s-3); padding:var(--pad); background:none; box-shadow:none;
+  border:2px dashed color-mix(in srgb, var(--ink) 24%, transparent); transition:border-color var(--dur-2), background-color var(--dur-2) }
+body.c09 .film--you:hover{ border-color:var(--key); background:var(--white) }
+body.c09 .plus{ display:grid; place-items:center; width:64px; height:64px; margin-bottom:auto; border-radius:50%; background:var(--key); color:var(--on-key); font:300 32px/1 var(--font-display) }
+body.c09 .film--you .link{ color:var(--key-text) }
+body.c09 .films__foot{ margin-top:calc(var(--s-5) * -1) }
+
+/* ---------- 3 + 4 · PEOPLE AND STEPS ---------- */
+body.c09 .row{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-5) }
+body.c09 .person{ display:grid; justify-items:start; align-content:start; gap:var(--s-3); padding:var(--pad); min-width:0 }
+body.c09 .mono{ display:grid; place-items:center; width:72px; height:72px; margin-bottom:var(--s-6); border-radius:50%; background:var(--key-soft); color:var(--key-text); font:300 26px/1 var(--font-display); letter-spacing:-.02em }
+body.c09 .person__name{ font:300 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.03em; overflow-wrap:anywhere }
+body.c09 .person__line{ font-size:15px; color:var(--mute) }
+body.c09 .step{ display:flex; flex-direction:column; justify-content:space-between; gap:var(--s-8); min-height:clamp(220px, 22vw, 300px); padding:var(--pad); min-width:0 }
+body.c09 .step__n{ font:200 clamp(64px, 3rem + 4vw, 112px)/.8 var(--font-display); letter-spacing:-.05em; color:var(--key) }
+body.c09 .step__t{ max-width:12ch; font:300 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.03em }
+
+/* ---------- 5 · FOUNDER ---------- */
+body.c09 .founder__card{ display:grid; grid-template-columns:minmax(0, 360px) minmax(0, 1fr); align-items:start; gap:clamp(24px, 1rem + 3vw, 72px); padding:clamp(16px, .5rem + 2vw, 40px) }
+body.c09 .founder__pic{ aspect-ratio:4 / 5; border-radius:var(--rc-in) }
+body.c09 .founder__txt{ display:grid; justify-items:start; gap:var(--s-4); max-width:58ch; padding-block:var(--s-4); color:var(--ink-2) }
+body.c09 .founder__name{ font:200 var(--t-h2)/1 var(--font-display); letter-spacing:-.04em; color:var(--ink) }
+body.c09 .founder__txt .chip{ background:var(--key-soft); color:var(--key-text); margin-bottom:var(--s-3) }
+body.c09 .founder__quote{ max-width:24ch; margin-block:var(--s-3); font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--ink) }
+
+/* ---------- 6 · NEW VOICES CALL ---------- */
+body.c09 .voices__card{ position:relative; display:grid; justify-items:center; gap:var(--s-4); padding:clamp(56px, 2rem + 7vw, 128px) var(--pad); text-align:center; overflow:hidden }
+body.c09 .voices__card.s-ink{ background:var(--ink) }
+body.c09 .voices__mark{ height:36px; width:auto; margin-bottom:var(--s-4); color:var(--key-glow) }
+body.c09 .voices__h{ font:200 var(--t-h1)/1 var(--font-display); letter-spacing:-.045em }
+body.c09 .voices__sub{ color:var(--fg-2) }
+body.c09 .voices__card .btn{ margin-top:var(--s-5) }
+
+/* ---------- FOOTER ---------- */
+body.c09 .foot{ padding-top:var(--s-9); font-size:14px; color:var(--ink-2) }
+body.c09 .foot__top{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:var(--s-5) }
+body.c09 .foot__top > div{ display:grid; gap:var(--s-4) }
+body.c09 .foot__top svg{ height:22px; width:auto; color:var(--ink) }
+body.c09 .foot__links{ display:flex; flex-wrap:wrap; gap:var(--s-2) }
+body.c09 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; padding:0 var(--s-4); border-radius:var(--r-pill); background:var(--white); font-weight:500; color:var(--ink);
+  transition:background-color var(--dur-2), color var(--dur-2) }
+body.c09 .foot__links a:hover{ background:var(--key-soft); color:var(--key-text) }
+body.c09 .foot__legal{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-5); margin-top:var(--s-6); padding-block:var(--s-5); border-top:1px solid var(--line); font-size:13px; color:var(--mute) }
+
+/* ---------- TABLET ---------- */
+@media (max-width: 959px){
+  body.c09 .hero{ grid-template-columns:minmax(0, 1fr); gap:var(--s-8); min-height:0; padding-block:var(--s-7) var(--s-8) }
+  body.c09 .fan{ max-width:640px; margin-inline:auto }
+  body.c09 .fan__card{ width:60% }
+  body.c09 .fan__card--a{ --x:-28% } body.c09 .fan__card--b{ --x:28% }
+}
+/* ---------- PHONE: rows become swipe rows too ---------- */
+@media (max-width: 759px){
+  body.c09 .nav__links{ display:none }
+  body.c09 .founder__card{ grid-template-columns:minmax(0, 1fr) }
+  body.c09 .founder__pic{ width:100%; max-width:360px }
+  body.c09 .founder__txt{ padding:0 var(--s-2) var(--s-3) }
+  body.c09 .row{ display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x mandatory; scroll-padding-inline:var(--gutter);
+    margin:calc(var(--s-5) * -1) calc(var(--gutter) * -1) calc(var(--s-8) * -1); padding:var(--s-5) var(--gutter) var(--s-8); gap:var(--s-4); scrollbar-width:none }
+  body.c09 .row::-webkit-scrollbar{ display:none }
+  body.c09 .row > *{ flex:0 0 78%; scroll-snap-align:start }
+  body.c09 .step{ min-height:220px }
+  body.c09 .hero__btns{ width:100% } body.c09 .hero__btns .btn{ flex:1 1 auto }
+  body.c09 .voices__card .btn{ width:100%; max-width:320px }
+}

@@ -1,0 +1,193 @@
+/* ==========================================================================
+   ZION FILMS · Concept 08 · "In Motion"
+   Kinetic typography: type is the design. White and ink bands alternate; the key colour sits on one word at a time.
+   Signature: rows of giant words gliding sideways (CSS marquees with duplicated content, so they loop seamlessly)
+   and a picture showing through the letters of WITH LOVE.
+   Two voices: capitals for the cinema (rows, film titles), light sentence case for people (statement, founder, call).
+   Colours come only from tokens.css. Every rule is scoped under body.c08.
+   Default CSS is the final state; the rows stop under prefers-reduced-motion.
+   ========================================================================== */
+body.c08{ --nav-h:72px; --u:min(1vw, 1.55vh); --row:clamp(72px, 20vw, 150px); --drift:12vw }
+@supports (height:1svh){ body.c08{ --u:min(1vw, 1.55svh) } }
+@media (min-width:760px){ body.c08{ --row:clamp(88px, calc(12.5 * var(--u)), 232px) } }   /* the hero scales with the smaller of width and height */
+
+/* ---------- black and white: neutral greys on both bands ---------- */
+body.c08 .s-ink{ --fg-2:color-mix(in srgb, var(--white) 76%, transparent); --fg-mute:color-mix(in srgb, var(--white) 56%, transparent); --rule:color-mix(in srgb, var(--white) 22%, transparent) }
+body.c08 .s-white{ --fg-2:color-mix(in srgb, var(--ink) 78%, transparent); --fg-mute:color-mix(in srgb, var(--ink) 58%, transparent); --rule:color-mix(in srgb, var(--ink) 16%, transparent) }
+body.c08 .frame{ background:color-mix(in srgb, var(--fg, var(--ink)) 8%, transparent) }
+body.c08 .ph{ background:color-mix(in srgb, var(--ink) 5%, var(--white)); color:var(--mute) }
+body.c08 em{ font-style:normal; color:var(--accent) }   /* the one accent word of each band */
+body.c08 .sr{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+
+/* ---------- nav: inverts itself over white, ink and pictures ---------- */
+body.c08 .nav{ position:fixed; top:0; left:0; right:0; z-index:60; height:var(--nav-h); color:var(--white); mix-blend-mode:difference; pointer-events:none }
+body.c08 .nav__in{ display:flex; align-items:center; gap:var(--s-6); height:100% }
+body.c08 .nav__logo{ display:inline-flex; align-items:center; min-height:44px; margin-right:auto; pointer-events:auto }
+body.c08 .nav__logo svg{ width:auto; height:22px }
+body.c08 .nav__links{ display:flex; gap:var(--s-6); pointer-events:auto }
+body.c08 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 12px/1 var(--font-text); letter-spacing:.12em; text-transform:uppercase; transition:opacity var(--dur-2) var(--ease-out) }
+body.c08 .nav__links a:hover{ opacity:.6 }
+body.c08 .nav .lang{ pointer-events:auto }
+
+/* ---------- the running row (marquee) ----------
+   .mq clips · .mq__drift is leaned by the scroll (JS) · .mq__track glides (CSS) · two identical .mq__set = one seamless loop */
+body.c08 .mq{ overflow:clip; white-space:nowrap; font:500 var(--row)/.82 var(--font-display); letter-spacing:-.035em; text-transform:uppercase;
+  -webkit-user-select:none; user-select:none; pointer-events:none }
+body.c08 .mq__drift{ margin-left:calc(-1 * var(--drift)) }
+body.c08 .mq__track{ display:flex; width:max-content; animation:c08-left var(--dur, 56s) linear infinite; will-change:transform }
+body.c08 .mq--r .mq__track{ animation-name:c08-right }
+body.c08 .mq__set{ display:flex; flex:none; align-items:center }
+body.c08 .mq__set > span{ flex:none; padding-right:.26em }
+body.c08 .mq__set > svg{ flex:none; width:auto; max-width:none; height:.5em; margin-right:.3em; fill:var(--fg) }   /* the mountain mark as punctuation */
+@keyframes c08-left{ from{ transform:translate3d(0, 0, 0) } to{ transform:translate3d(-50%, 0, 0) } }
+@keyframes c08-right{ from{ transform:translate3d(-50%, 0, 0) } to{ transform:translate3d(0, 0, 0) } }
+
+/* outlined letters: stroke in the band's ink, fill in the band's own colour (painted over the inner half of the stroke, so the outline stays clean) */
+body.c08 .mq--line{ color:var(--fg) }
+@supports (-webkit-text-stroke-width:1px){
+  body.c08 .mq--line{ color:var(--bg); -webkit-text-stroke-color:var(--fg); -webkit-text-stroke-width:.024em; -webkit-text-stroke-width:max(2px, .024em); paint-order:stroke fill }
+}
+body.c08 .mq--light{ font-weight:200 }
+body.c08 .ring{ flex:none; width:.2em; height:.2em; margin-right:.3em; border:.012em solid var(--fg); border-width:max(1px, .012em); border-radius:var(--r-pill) }
+body.c08 .dash{ flex:none; width:.5em; height:.012em; height:max(1px, .012em); margin-right:.26em; background:var(--fg) }
+
+/* ---------- hero (white) ---------- */
+body.c08 .hero{ position:relative; display:flex; flex-direction:column; justify-content:center; padding:calc(var(--nav-h) + var(--s-2)) 0 var(--s-6); overflow:clip }
+body.c08 .mq--a{ --dur:58s }
+body.c08 .mq--b{ --dur:72s }
+body.c08 .mq--c{ --dur:50s }
+body.c08 .hero__mid{ position:relative; z-index:2; display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); align-items:end;
+  margin-block:calc(var(--row) * -.2) }   /* the rows above and below tuck behind the picture window */
+body.c08 .hero__win{ grid-column:2 / span 7; display:grid; width:min(100%, calc(46 * var(--u))) }
+body.c08 .hero__win .frame{ grid-area:1 / 1; aspect-ratio:2 / 1 }
+body.c08 .hero__win .frame + .frame{ opacity:0; animation:c08-cycle 16s linear infinite both }   /* the window cuts through four stills */
+body.c08 .hero__win .frame:nth-child(2){ animation-delay:4s }
+body.c08 .hero__win .frame:nth-child(3){ animation-delay:8s }
+body.c08 .hero__win .frame:nth-child(4){ animation-delay:12s }
+@keyframes c08-cycle{ 0%{ opacity:0 } 4%{ opacity:1 } 25%{ opacity:1 } 29%{ opacity:0 } 100%{ opacity:0 } }
+body.c08 .hero__meta{ grid-column:9 / -1; display:grid; gap:var(--s-2); justify-items:start; padding-block:calc(var(--row) * .2 + var(--s-3)) }
+body.c08 .hero__stand{ max-width:20ch; font:300 clamp(20px, 1.9vw, 30px)/1.2 var(--font-display); letter-spacing:-.02em }
+
+/* ---------- bands ---------- */
+body.c08 .band{ position:relative; padding-block:var(--section); overflow:clip }
+body.c08 .bar{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-5); padding-bottom:var(--s-4); border-bottom:1px solid var(--rule) }
+body.c08 .bar .label{ color:var(--fg) }
+body.c08 .status{ font:200 clamp(34px, 4.6vw, 72px)/1 var(--font-display); letter-spacing:-.04em }
+body.c08 .sub{ margin-top:var(--s-3); color:var(--fg-2) }
+body.c08 .credits{ display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:var(--s-6) var(--gutter); margin:clamp(48px, 7vw, 112px) 0 0; padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c08 .credits dt{ font:500 11px/1.4 var(--font-text); letter-spacing:.12em; text-transform:uppercase; color:var(--fg-mute) }
+body.c08 .credits dd{ margin-top:var(--s-2); font:400 16px/1.4 var(--font-text); color:var(--fg) }
+
+/* ---------- With Love (ink): the picture inside the letters ---------- */
+body.c08 .wl__word{ position:relative; width:-moz-fit-content; width:fit-content; margin-top:clamp(40px, 6vw, 96px);
+  font:500 clamp(170px, 23vw, 350px)/.8 var(--font-display); letter-spacing:-.04em; text-transform:uppercase }
+body.c08 .wl__title, body.c08 .wl__solid{ display:block; padding-right:.06em; font:inherit; letter-spacing:inherit; color:var(--fg) }   /* solid colour: the fallback */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  body.c08 .wl__title{ background:var(--fg) url("../img/wl-leads.jpg") 50% 36% / cover no-repeat; -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent }
+}
+body.c08 .wl__solid{ position:absolute; top:0; right:0; bottom:0; left:0; clip-path:inset(0 0 0 100%); pointer-events:none }   /* JS wipes this solid copy away on scroll; hidden by default */
+body.c08 .wl__grid{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); align-items:end; margin-top:clamp(48px, 7vw, 112px) }
+body.c08 .wl__pic{ grid-column:5 / -1; grid-row:1; position:relative; display:block }
+body.c08 .wl__pic .frame{ aspect-ratio:16 / 9 }
+body.c08 .wl__note{ grid-column:1 / span 4; grid-row:1 }
+body.c08 .wl__note .btn{ margin-top:var(--s-6) }
+body.c08 .play{ position:absolute; left:var(--s-5); bottom:var(--s-5); display:grid; place-items:center; width:72px; height:72px; border-radius:var(--r-pill);
+  background:var(--white); color:var(--ink); transition:transform var(--dur-3) var(--ease-out) }
+body.c08 .play svg{ width:14px; height:auto; margin-left:3px }
+body.c08 .wl__pic:hover .play{ transform:scale(1.1) }
+
+/* ---------- Kamal Sridevi (white): the title in outline ---------- */
+body.c08 .mq--title{ --dur:46s; margin-top:clamp(32px, 5vw, 80px); font-size:clamp(96px, 17vw, 272px) }
+body.c08 .ks__grid{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); align-items:end; margin-top:clamp(40px, 6vw, 96px) }
+body.c08 .ks__ph{ grid-column:1 / span 7; aspect-ratio:16 / 9 }
+body.c08 .ks__note{ grid-column:9 / -1 }
+
+/* ---------- statement (ink) ---------- */
+body.c08 .say__line{ font:200 clamp(30px, 8.6vw, 136px)/1 var(--font-display); letter-spacing:-.045em }
+body.c08 .say__line > span{ display:block }
+body.c08 .talent{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter); margin-top:clamp(56px, 8vw, 128px); padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c08 .talent h2{ grid-column:1 / span 3; color:var(--fg) }
+body.c08 .talent ul{ grid-column:4 / -1; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:var(--gutter) }
+body.c08 .talent b{ display:block; font:500 16px/1.4 var(--font-text); color:var(--fg) }
+body.c08 .talent span{ display:block; margin-top:2px; font-size:14px; line-height:1.45; color:var(--fg-mute) }
+
+/* ---------- founder (white): the name across the width, the portrait beside it ---------- */
+body.c08 .founder__grid{ display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter) }
+body.c08 .founder__bar{ grid-column:1 / -1 }
+body.c08 .founder__name{ grid-column:1 / span 8; grid-row:2; align-self:start; margin-top:clamp(32px, 4.6vw, 72px); font:200 clamp(64px, 12.6vw, 196px)/.92 var(--font-display); letter-spacing:-.05em }
+body.c08 .founder__name span{ display:block }
+body.c08 .founder__pic{ grid-column:9 / -1; grid-row:2 / span 3; align-self:start; justify-self:end; width:100%; max-width:420px; margin-top:clamp(32px, 4.6vw, 72px) }
+body.c08 .founder__pic .frame{ aspect-ratio:4 / 5 }
+body.c08 .founder__copy{ grid-column:1 / span 8; grid-row:3; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:var(--gutter); align-items:start;
+  margin-top:clamp(40px, 5vw, 80px); padding-top:var(--s-4); border-top:1px solid var(--rule); font-size:15px; line-height:1.55; color:var(--fg-2) }
+body.c08 .founder__more{ grid-column:1 / span 8; grid-row:4; justify-self:start; margin-top:var(--s-6) }
+
+/* ---------- New Voices (ink): one running line, one button ---------- */
+body.c08 .mq--voice{ --dur:52s; margin-top:clamp(32px, 5vw, 80px); padding-bottom:.14em; font-weight:200; font-size:clamp(72px, 14.5vw, 232px); line-height:1; letter-spacing:-.045em; text-transform:none }
+body.c08 .voices__foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-5); margin-top:clamp(40px, 6vw, 96px) }
+body.c08 .voices__foot p{ max-width:24ch; font:300 var(--t-lead)/1.3 var(--font-display); color:var(--fg-2) }
+
+/* ---------- footer (white) ---------- */
+body.c08 .foot{ padding:var(--section) 0 80px }
+body.c08 .foot__line{ font:200 clamp(40px, 11vw, 176px)/.96 var(--font-display); letter-spacing:-.045em }
+body.c08 .foot__row{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2) var(--s-6); margin-top:clamp(56px, 8vw, 128px); padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c08 .foot__addr{ font-size:15px; color:var(--fg) }
+body.c08 .foot__links{ display:flex; flex-wrap:wrap; gap:0 var(--s-6) }
+body.c08 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 12px/1 var(--font-text); letter-spacing:.12em; text-transform:uppercase; transition:opacity var(--dur-2) var(--ease-out) }
+body.c08 .foot__links a:hover{ opacity:.6 }
+body.c08 .foot__base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-2) var(--s-5); margin-top:var(--s-6); font-size:13px; color:var(--fg-mute) }
+
+/* ---------- wide screens: the hero fills the first screen ---------- */
+@media (min-width:760px){
+  body.c08 .hero{ min-height:min(100vh, 70vw) }
+}
+@supports (height:1svh){
+  @media (min-width:760px){ body.c08 .hero{ min-height:min(100svh, 70vw) } }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width:760px) and (max-width:1099px){
+  body.c08 .credits{ grid-template-columns:repeat(3, minmax(0, 1fr)) }
+  body.c08 .founder__copy{ grid-template-columns:minmax(0, 1fr); row-gap:var(--s-4) }
+  body.c08 .founder__copy p{ max-width:46ch }
+}
+
+/* ---------- phones: a simple stack; the rows keep running, nothing is pinned ---------- */
+@media (max-width:759px){
+  body.c08 .nav__links{ display:none }
+
+  body.c08 .hero{ padding-bottom:var(--s-7) }
+  body.c08 .hero__mid{ display:contents }
+  body.c08 .hero__win{ width:auto; margin:var(--s-3) var(--gutter) }
+  body.c08 .hero__win .frame{ aspect-ratio:16 / 9 }
+  body.c08 .mq--c{ order:1 }
+  body.c08 .hero__meta{ order:2; padding:var(--s-6) var(--gutter) 0 }
+
+  body.c08 .wl__word{ font-size:clamp(104px, 32vw, 250px) }
+  body.c08 .wl__grid, body.c08 .ks__grid, body.c08 .founder__grid, body.c08 .talent{ display:block }
+  body.c08 .wl__note, body.c08 .ks__note{ margin-top:var(--s-6) }
+  body.c08 .play{ left:var(--s-4); bottom:var(--s-4); width:56px; height:56px }
+  body.c08 .status{ font-size:clamp(32px, 9.6vw, 56px) }
+  body.c08 .credits{ display:block; padding-top:0 }
+  body.c08 .credits > div{ display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); column-gap:var(--s-4); align-items:baseline; padding-block:12px; border-bottom:1px solid var(--rule) }
+  body.c08 .credits dd{ margin-top:0; font-size:15px }
+  body.c08 .ks__ph{ aspect-ratio:4 / 3 }
+
+  body.c08 .talent ul{ display:block; margin-top:var(--s-3) }
+  body.c08 .talent li{ padding-block:var(--s-3); border-bottom:1px solid var(--rule) }
+
+  body.c08 .founder__name{ font-size:clamp(56px, 17.5vw, 132px) }
+  body.c08 .founder__pic{ width:84%; margin-top:var(--s-7) }
+  body.c08 .founder__copy{ display:block; margin-top:var(--s-7) }
+  body.c08 .founder__copy p + p{ margin-top:var(--s-4) }
+
+  body.c08 .foot__row{ align-items:flex-start; flex-direction:column }
+}
+
+/* ---------- reduced motion: the rows stand still, set flush left; the window shows its first still ---------- */
+@media (prefers-reduced-motion:reduce){
+  body.c08 .mq__track{ animation:none }
+  body.c08 .mq__drift{ margin-left:0; padding-left:var(--gutter) }
+  body.c08 .hero__win .frame + .frame{ animation:none }
+}

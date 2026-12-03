@@ -1,0 +1,335 @@
+/* ==========================================================================
+   ZION FILMS · Concept 07 · Title Cards
+   Nine full-screen cards that snap into place, one idea and one picture each,
+   like a title sequence. The cards walk through the palette with the scheme
+   classes from tokens.css; every colour below is a scheme role or a token.
+   Everything is scoped under body.c07 (the one html rule is scoped with :has).
+   Signature: snapping cards, a counter that is wiped by each new card, and
+   headlines that rise line by line (assets/js/c07.js).
+   ========================================================================== */
+html:has(body.c07){ scroll-snap-type:y proximity }
+
+body.c07{
+  --nav-h:clamp(56px, 5vw, 76px);
+  --pad:clamp(20px, 5vw, 88px);                 /* side margin of every card */
+  --pad-b:clamp(64px, 8svh, 96px);              /* bottom margin: keeps content above the review bar */
+  --top:calc(var(--nav-h) + var(--s-4));        /* where content may start under the nav */
+}
+
+/* ---------- NAV: transparent; c07.js fixes it and gives it the tone of the card behind it ---------- */
+body.c07 .nav{ position:absolute; inset:0 0 auto; z-index:60; height:var(--nav-h); display:flex; align-items:center; justify-content:space-between; gap:var(--s-5);
+  padding-inline:var(--pad); color:var(--ink); transition:color var(--dur-2) var(--ease-out) }
+body.c07 .nav.is-fixed{ position:fixed }
+body.c07 .nav[data-on="dark"]{ color:var(--white) }
+body.c07 .nav[data-on="dark"] :focus-visible{ outline-color:var(--key-glow) }
+body.c07 .nav__logo{ display:inline-flex; align-items:center; min-height:44px }
+body.c07 .nav__logo svg{ height:clamp(24px, 2vw, 28px); width:auto }
+body.c07 .nav__right{ display:flex; align-items:center; gap:clamp(20px, 2.6vw, 40px) }
+body.c07 .nav__links{ display:flex; gap:clamp(20px, 2.6vw, 40px) }
+body.c07 .nav__links a{ display:inline-flex; align-items:center; min-height:44px; font:500 13px/1 var(--font-text); letter-spacing:.02em; opacity:.72; transition:opacity var(--dur-2) }
+body.c07 .nav__links a:hover{ opacity:1 }
+@media (max-width:759px){ body.c07 .nav__links{ display:none } }
+
+/* ---------- THE CARD ---------- */
+body.c07 .card{ position:relative; display:grid; grid-template-columns:minmax(0, 1fr); min-height:100vh; min-height:100svh;
+  padding:var(--top) var(--pad) var(--pad-b); scroll-snap-align:start }
+body.c07 .card > *{ min-width:0 }
+body.c07 .card :focus-visible{ outline-color:var(--accent) }
+body.c07 .frame{ background:color-mix(in srgb, var(--fg) 8%, transparent) }
+body.c07 .dot--ring{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--accent, var(--key)) }
+
+/* the counter: each card carries its own copy, fixed to the screen but clipped to the card,
+   so the next card wipes it over in its own colours (no script needed) */
+body.c07 .hud{ position:absolute; inset:0; z-index:2; pointer-events:none; clip:rect(0, auto, auto, 0); clip-path:inset(0) }
+body.c07 .hud__in{ position:fixed; top:50%; right:9px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:var(--s-3);
+  font:500 11px/1 var(--font-text); letter-spacing:.1em; text-indent:.1em; font-variant-numeric:tabular-nums; color:var(--fg-mute) }
+body.c07 .hud__in b, body.c07 .hud__in span{ display:none; font-weight:500 }
+body.c07 .hud__in b{ color:var(--fg) }
+body.c07 .hud__in i{ position:relative; display:block; width:2px; height:56px; overflow:hidden; border-radius:var(--r-pill); background:var(--rule) }
+body.c07 .hud__in i::after{ content:""; position:absolute; inset:0; background:var(--fg); transform-origin:50% 0; transform:scaleY(var(--p, 0)) }
+@media (min-width:600px){
+  body.c07 .hud__in{ right:calc(var(--pad) / 2); transform:translate(50%, -50%) }
+  body.c07 .hud__in b, body.c07 .hud__in span{ display:block }
+  body.c07 .hud__in i{ width:1px; height:72px }
+}
+
+/* ---------- THE BIG TYPE: light, with the last word in medium ----------
+   Each line sits in its own mask; the padding keeps descenders and tight tracking from being cut. */
+body.c07 .big{ font:200 var(--fs)/.96 var(--font-display); letter-spacing:-.055em }
+body.c07 .big b{ font-weight:500 }
+body.c07 .ln{ display:block; overflow:hidden; padding:.1em .1em .22em; margin:-.1em -.1em -.22em }
+body.c07 .ln > span{ display:block }
+
+/* ---------- 01 · the opening line ---------- */
+body.c07 .card--title{ --fs:clamp(56px, min(20.5vw, 25svh), 200px); place-items:center; text-align:center }
+body.c07 .title{ display:grid; justify-items:center; gap:clamp(20px, 4.5svh, 56px) }
+body.c07 .title__sub{ max-width:27ch; font:400 var(--t-lead)/1.42 var(--font-text); color:var(--fg-2); text-wrap:balance }
+body.c07 .title__mark{ width:clamp(48px, 5.4vw, 88px); height:auto }
+body.c07 .cue{ position:absolute; left:var(--pad); bottom:var(--pad-b); display:inline-flex; align-items:center; gap:var(--s-3); min-height:44px;
+  font:500 var(--t-label)/1 var(--font-text); letter-spacing:var(--track-label); text-transform:uppercase; color:var(--fg-mute); transition:color var(--dur-2) }
+body.c07 .cue:hover{ color:var(--fg) }
+body.c07 .cue i{ position:relative; width:1px; height:40px; overflow:hidden; background:var(--rule) }
+body.c07 .cue i::after{ content:""; position:absolute; inset:0; background:var(--fg); animation:c07-cue 2.2s var(--ease-film) infinite }
+@keyframes c07-cue{ 0%{ transform:translateY(-100%) } 60%,100%{ transform:translateY(100%) } }
+
+/* ---------- 02 · type above, one large still below ---------- */
+body.c07 .card--still{ --fs:clamp(56px, min(19.5vw, 22svh), 180px); align-content:center; row-gap:clamp(20px, 3.5svh, 40px) }
+body.c07 .still .frame{ aspect-ratio:4/3 }
+body.c07 .cap{ margin-top:var(--s-3); font:400 13px/1.4 var(--font-text); color:var(--fg-mute) }
+
+/* ---------- 03 · picture and three stacked words ---------- */
+body.c07 .card--split{ --fs:clamp(52px, min(19.5vw, 12.5svh), 160px); align-content:center; row-gap:clamp(20px, 3.5svh, 40px) }
+body.c07 .split__pic .frame{ aspect-ratio:4/3 }
+
+/* ---------- 04 · With Love: the whole poster at 16:9 ---------- */
+body.c07 .card--film{ align-content:center; justify-items:center }
+body.c07 .film{ width:100% }
+body.c07 .film__poster{ position:relative; display:block }
+body.c07 .film__poster .frame{ aspect-ratio:16/9 }
+body.c07 .film__play{ position:absolute; left:clamp(12px, 2vw, 28px); bottom:clamp(12px, 2vw, 28px); display:grid; place-items:center; width:clamp(48px, 5vw, 72px); aspect-ratio:1; border-radius:50%;
+  background:var(--white); color:var(--ink); transition:transform var(--dur-3) var(--ease-out) }
+body.c07 .film__play svg{ width:22%; height:auto; margin-left:6% }
+body.c07 .film__poster:hover .film__play{ transform:scale(1.1) }
+body.c07 .film__meta{ display:grid; gap:var(--s-5); margin-top:var(--s-5) }
+body.c07 .film__title{ font:300 clamp(28px, 3vw, 44px)/1 var(--font-display); letter-spacing:-.035em }
+body.c07 .film__credits{ margin-top:var(--s-2); max-width:62ch; font:400 var(--t-small)/1.5 var(--font-text); color:var(--fg-2); text-wrap:pretty }
+body.c07 .film__act{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) var(--s-4) }
+
+/* ---------- 05 · Kamal Sridevi: title and a first-look placeholder ---------- */
+body.c07 .card--next{ --fs:clamp(56px, min(20.5vw, 14svh), 180px); align-content:center; row-gap:var(--s-5) }
+body.c07 .next__text{ display:grid; justify-items:start; gap:var(--s-4) }
+body.c07 .next__credits{ max-width:44ch; font:400 var(--t-small)/1.5 var(--font-text); color:var(--fg-2); text-wrap:pretty }
+body.c07 .next__ph{ order:-1; aspect-ratio:16/9 }
+
+/* ---------- 06 · a home for new talent ---------- */
+body.c07 .card--talent{ --fs:clamp(48px, min(16.5vw, 17svh), 160px); align-content:center; row-gap:clamp(32px, 6svh, 72px) }
+body.c07 .firsts{ display:grid }
+body.c07 .firsts li{ display:grid; gap:var(--s-2); padding-block:var(--s-4); border-top:1px solid var(--rule) }
+body.c07 .firsts li:last-child{ padding-bottom:0 }
+body.c07 .firsts h3{ font:300 clamp(24px, 2.4vw, 38px)/1.08 var(--font-display); letter-spacing:-.03em }
+body.c07 .firsts li > p:last-child{ font:400 var(--t-small)/1.45 var(--font-text); color:var(--fg-2) }
+
+/* ---------- on Netflix: two titles side by side, each labelled with who made it ---------- */
+body.c07 .film__by{ margin-bottom:var(--s-3); color:var(--fg-mute) }
+
+/* ---------- the partners: founder first, her partner second ---------- */
+body.c07 .card--partners{ --fs:clamp(44px, min(13vw, 9svh), 96px); align-content:center; row-gap:clamp(28px, 5svh, 56px) }
+body.c07 .card--partners .ln{ display:inline-block; vertical-align:top }
+/* her own Netflix series sits in her profile: it is a May6 Entertainment title, not a Zion Films one */
+
+/* ---------- 08 · the call, with the footer inside the card ---------- */
+body.c07 .card--end{ --fs:clamp(52px, min(17vw, 16svh), 168px); grid-template-rows:1fr auto; row-gap:var(--s-7); padding-bottom:0 }
+body.c07 .call{ display:grid; justify-items:center; align-content:center; text-align:center }
+body.c07 .call .big{ margin-top:var(--s-5) }
+body.c07 .call__sub{ margin-top:var(--s-5); font-size:var(--t-lead); line-height:1.4; color:var(--fg-2) }
+body.c07 .call__cta{ margin-top:var(--s-6) }
+body.c07 .foot{ padding-block:var(--s-5) calc(80px + var(--s-4)); border-top:1px solid var(--rule); font:400 var(--t-small)/1.5 var(--font-text); color:var(--fg-mute) }
+body.c07 .foot__top{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s-2) var(--s-6) }
+body.c07 .foot__line{ font:200 var(--t-h3)/1.1 var(--font-display); letter-spacing:-.03em; color:var(--fg) }
+body.c07 .foot__links{ display:flex; flex-wrap:wrap; gap:0 var(--s-5) }
+body.c07 .foot__links a{ display:inline-flex; align-items:center; min-height:44px; transition:color var(--dur-2) }
+body.c07 .foot__links a:hover{ color:var(--fg) }
+body.c07 .foot__base{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s-1) var(--s-6); margin-top:var(--s-3) }
+
+/* ---------- from 560px: wider stills ---------- */
+@media (min-width:560px){
+  body.c07 .still .frame, body.c07 .split__pic .frame{ aspect-ratio:16/9 }
+}
+@media (min-width:700px){
+  body.c07 .firsts{ grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:clamp(24px, 3vw, 56px) }
+  body.c07 .firsts li{ padding-bottom:0 }
+}
+
+/* ---------- from 900px: every card gets its own composition ---------- */
+@media (min-width:900px){
+  /* 01: one line, centred */
+  body.c07 .card--title{ --fs:clamp(96px, min(12.2vw, 34svh), 232px) }
+  body.c07 .card--title .ln{ display:inline-block; vertical-align:top }
+
+  /* 02: headline top left on one line, the still anchored bottom right */
+  body.c07 .card--still{ --fs:clamp(72px, min(10vw, 20svh), 200px); align-content:space-between }
+  body.c07 .card--still .ln{ display:inline-block; vertical-align:top }
+  body.c07 .still{ justify-self:end; width:min(100%, max(640px, calc((100svh - var(--top) - var(--pad-b) - var(--fs) - 5.5rem) * 2.1))) }
+  body.c07 .still .frame{ aspect-ratio:21/10 }
+
+  /* 03: picture left, words stacked right, sharing a baseline */
+  body.c07 .card--split{ --fs:clamp(64px, min(8.4vw, 19svh), 176px); grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); column-gap:clamp(32px, 5vw, 88px); align-items:end }
+  body.c07 .split__pic{ width:min(100%, max(420px, calc((100svh - var(--top) - var(--pad-b)) * 4 / 3))) }
+  body.c07 .split__pic .frame{ aspect-ratio:4/3 }
+
+  /* 04: the poster as large as the screen allows, details on one row under it */
+  body.c07 .film{ width:min(100%, max(560px, calc((100svh - var(--top) - var(--pad-b) - 9rem) * 16 / 9))) }
+  body.c07 .film__meta{ grid-template-columns:minmax(0, 1fr) auto; align-items:end }
+
+  /* 05: title bottom left, a tall first-look placeholder right */
+  body.c07 .card--next{ --fs:clamp(72px, min(10.6vw, 23svh), 220px); grid-template-columns:minmax(0, 1fr) auto; column-gap:clamp(32px, 6vw, 96px); align-items:end }
+  body.c07 .next__ph{ order:0; width:min(38vw, 576px, max(300px, calc((100svh - var(--top) - var(--pad-b)) * .8))); aspect-ratio:4/5 }
+
+  /* 06: headline in the open space, three firsts along the bottom */
+  body.c07 .card--talent{ --fs:clamp(72px, min(10.4vw, 21svh), 208px); grid-template-rows:1fr auto; align-content:stretch }
+  body.c07 .card--talent .big{ align-self:center }
+
+  /* Netflix: headline top, the two titles in a row */
+
+  /* partners: founder left in the wider column with her portrait beside her story; partner right, behind a rule */
+  body.c07 .card--partners{ --fs:clamp(44px, min(4.6vw, 9svh), 84px) }
+
+  /* 08 */
+  body.c07 .card--end{ --fs:clamp(80px, min(11.6vw, 23svh), 220px) }
+}
+
+/* footer base line: stacked and left-aligned on narrow screens; on wide screens three columns, so the copyright sits exactly in the centre */
+body.c07 .foot__base{ display:grid; grid-template-columns:minmax(0, 1fr); justify-content:stretch; justify-items:start }
+@media (min-width:900px){
+  body.c07 .foot__base{ grid-template-columns:minmax(0, 1fr) auto minmax(0, 1fr); align-items:baseline }
+  body.c07 .foot__base p:nth-child(2){ justify-self:center }
+  body.c07 .foot__base p:nth-child(3){ justify-self:end }
+}
+
+/* ---------- Round 4 · the partners at equal weight: two equal columns, same picture size, same name size, three posters each ---------- */
+body.c07 .duo{ display:grid; gap:var(--s-8) }
+body.c07 .duo article{ display:grid; gap:var(--s-6); align-content:start; justify-items:start; min-width:0 }
+body.c07 .duo__two{ padding-top:var(--s-8); border-top:1px solid var(--rule) }
+body.c07 .duo__head{ display:grid; grid-template-columns:auto minmax(0, 1fr); align-items:center; gap:var(--s-5) }
+body.c07 .duo__pic{ width:clamp(88px, 9vw, 132px) }
+body.c07 .duo__pic .frame{ aspect-ratio:1 }
+body.c07 .duo__name{ margin-top:var(--s-3); font:300 clamp(26px, 2.9vw, 44px)/1.04 var(--font-display); letter-spacing:-.04em; text-wrap:balance }
+body.c07 .duo__role{ margin-top:var(--s-3); font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+body.c07 .duo__text{ display:grid; gap:var(--s-4); align-content:start }
+body.c07 .duo__lead{ max-width:40ch; font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg); text-wrap:pretty }
+body.c07 .duo__body{ max-width:52ch; color:var(--fg-2); text-wrap:pretty }
+body.c07 .duo__line{ max-width:34ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c07 .duo__posters{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-4); width:100%; max-width:460px }
+body.c07 .duo__posters li{ display:grid; align-content:start }
+body.c07 .duo__posters .frame{ aspect-ratio:2/3 }
+body.c07 .duo__posters span{ margin-top:var(--s-3); font:500 12px/1.3 var(--font-text); letter-spacing:.08em; font-variant-numeric:tabular-nums; color:var(--fg-mute) }
+body.c07 .duo__posters b{ margin-top:4px; font:400 var(--t-small)/1.3 var(--font-text); color:var(--fg); text-wrap:balance }
+@media (min-width:900px){
+  body.c07 .duo{ grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-rows:repeat(4, auto); column-gap:0; row-gap:var(--s-6) }
+  body.c07 .duo article{ grid-row:1 / span 4; grid-template-rows:subgrid; row-gap:var(--s-6) }
+  body.c07 .duo__one{ padding-right:clamp(28px, 4vw, 72px) }
+  body.c07 .duo__two{ padding-top:0; border-top:0; padding-left:clamp(28px, 4vw, 72px); border-left:1px solid var(--rule) }
+}
+
+/* ---------- #Love on Netflix: the founder's Netflix series. The trailer card is shown whole (16:9), never cropped ---------- */
+body.c07 .card--nf{ align-content:center }
+body.c07 .nf__in{ display:grid; gap:var(--s-6); align-items:center; width:100% }
+body.c07 .nf__media{ position:relative; display:block }
+body.c07 .nf__media .frame{ aspect-ratio:16/9 }
+body.c07 .nf__play{ position:absolute; right:clamp(12px, 2vw, 24px); bottom:clamp(12px, 2vw, 24px); display:grid; place-items:center; width:clamp(44px, 4.4vw, 64px); aspect-ratio:1; border-radius:50%; background:var(--white); color:var(--ink); transition:transform var(--dur-3) var(--ease-out) }
+body.c07 .nf__play svg{ width:22%; height:auto; margin-left:6%; fill:currentColor }
+body.c07 .nf__media:hover .nf__play{ transform:scale(1.1) }
+body.c07 .nf__title{ margin-top:var(--s-4); font:200 clamp(52px, 7.2vw, 120px)/.98 var(--font-display); letter-spacing:-.045em; color:var(--fg) }
+body.c07 .nf__lead{ margin-top:var(--s-5); font:400 var(--t-lead)/1.4 var(--font-text); color:var(--fg) }
+body.c07 .nf__credits{ margin-top:var(--s-3); max-width:44ch; color:var(--fg-2); text-wrap:pretty }
+body.c07 .nf__cta{ margin-top:var(--s-6) }
+body.c07 .nf__cta svg{ width:10px; height:auto; fill:currentColor }
+@media (min-width:900px){
+  body.c07 .nf__in{ grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(32px, 5vw, 88px) }
+}
+
+/* ---------- Round 5 · bigger portraits, sister concerns, Netflix links, small hover and reveal touches ---------- */
+body.c07 .duo__pic{ width:clamp(112px, 13vw, 190px) }
+body.c07 .duo__pic .frame > img, body.c07 .duo__posters .frame > img, body.c07 .nf__media .frame > img{ transition:transform .9s var(--ease-out) }
+body.c07 .duo__head:hover .duo__pic .frame > img{ transform:scale(1.05) }
+body.c07 .duo__posters{ list-style:none }
+body.c07 .duo__posters a{ display:grid; align-content:start; color:inherit; text-decoration:none; transition:transform var(--dur-3) var(--ease-out) }
+body.c07 .duo__posters a:hover{ transform:translateY(-6px) }
+body.c07 .duo__posters a:hover .frame > img{ transform:scale(1.05) }
+body.c07 .nf__media:hover .frame > img{ transform:scale(1.03) }
+body.c07 .nf__cta, body.c07 .btns{ display:flex; flex-wrap:wrap; align-items:center; gap:var(--s-3) }
+body.c07 .ext__a{ display:inline-block; transition:transform var(--dur-3) var(--ease-out) }
+body.c07 .ext:hover .ext__a{ transform:translate(3px, -3px) }
+body.c07 .kin{ display:grid; gap:var(--s-5); margin-top:var(--s-8); padding:clamp(20px, 3vw, 40px); border:1px solid var(--rule); border-radius:var(--r-1) }
+body.c07 .kin__line{ max-width:30ch; font:300 var(--t-h3)/1.2 var(--font-display); letter-spacing:-.025em; color:var(--fg); text-wrap:balance }
+body.c07 .kin__list{ display:grid; gap:var(--s-4); list-style:none }
+body.c07 .kin__list li{ display:grid; gap:6px; padding-top:var(--s-4); border-top:1px solid var(--rule) }
+body.c07 .kin__list b{ font:400 var(--t-lead)/1.2 var(--font-text); color:var(--fg) }
+body.c07 .kin__list span{ font:500 var(--t-small)/1.3 var(--font-text); color:var(--fg-mute) }
+@media (min-width:900px){
+  body.c07 .kin{ grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:end; column-gap:clamp(32px, 5vw, 88px) }
+  body.c07 .kin > .label{ grid-column:1 / -1 }
+  body.c07 .kin__list{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--s-6) }
+}
+
+/* ---------- Round 6 · sister companies as a quiet row of three names (no statement); Netflix button first, in Netflix red ---------- */
+body.c07 .kin{ display:grid; grid-template-columns:minmax(0, 1fr); gap:var(--s-4); align-items:start; margin-top:var(--s-8); padding:clamp(18px, 2.4vw, 28px) clamp(20px, 3vw, 40px) }
+body.c07 .kin__list{ display:grid; grid-template-columns:minmax(0, 1fr); gap:0 }
+body.c07 .kin__list li{ padding-block:var(--s-4) 0; margin-top:var(--s-4) }
+body.c07 .kin__list li:first-child{ margin-top:0 }
+body.c07 .kin__list b{ font:400 clamp(18px, 1rem + .4vw, 22px)/1.2 var(--font-text) }
+@media (min-width:700px){
+  body.c07 .kin{ grid-template-columns:minmax(0, 1fr) }
+  body.c07 .kin__list{ grid-template-columns:repeat(3, minmax(0, 1fr)); gap:var(--s-6) }
+  body.c07 .kin__list li{ margin-top:0 }
+}
+/* nav: a soft glass in the tone of the card behind it, so the links never sit on a picture or on text */
+body.c07 .nav{ background:color-mix(in srgb, var(--white) 78%, transparent); -webkit-backdrop-filter:saturate(140%) blur(18px); backdrop-filter:saturate(140%) blur(18px); box-shadow:0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent); transition:color var(--dur-2) var(--ease-out), background-color var(--dur-3) var(--ease-out) }
+body.c07 .nav[data-on="dark"]{ background:color-mix(in srgb, var(--ink) 72%, transparent); box-shadow:0 1px 0 color-mix(in srgb, var(--white) 12%, transparent) }
+
+/* ---------- Round 7 · partners, lighter: picture beside the words, calmer type sizes, posters across the full column ---------- */
+body.c07 .duo{ row-gap:var(--s-5) }
+body.c07 .duo article{ row-gap:var(--s-5) }
+body.c07 .duo__pic{ width:clamp(104px, 28vw, 132px) }
+body.c07 .duo__name{ font:300 clamp(24px, 2.2vw, 34px)/1.08 var(--font-display); letter-spacing:-.03em }
+body.c07 .duo__text{ gap:var(--s-3) }
+body.c07 .duo__lead{ max-width:46ch; font:400 clamp(16px, .95rem + .2vw, 18px)/1.5 var(--font-text) }
+body.c07 .duo__body{ max-width:52ch; font-size:15px; line-height:1.6 }
+body.c07 .duo__line{ max-width:34ch; margin-top:var(--s-2); padding-left:var(--s-4); border-left:1px solid var(--rule); font:300 clamp(18px, 1rem + .35vw, 21px)/1.32 var(--font-display); letter-spacing:-.015em }
+body.c07 .duo__posters{ max-width:none; gap:var(--s-3) }
+body.c07 .duo__on{ margin-top:6px; font:500 12px/1.3 var(--font-text); font-style:normal; color:var(--fg-mute); transition:color var(--dur-2) }
+body.c07 .duo__posters a:hover .duo__on{ color:var(--fg) }
+@media (min-width:900px){
+  body.c07 .duo article{ grid-template-columns:clamp(140px, 13.5vw, 196px) minmax(0, 1fr); column-gap:clamp(20px, 2.4vw, 36px) }
+  body.c07 .duo__head{ display:contents }
+  body.c07 .duo__pic{ grid-column:1; grid-row:1 / span 2; width:100%; align-self:start }
+  body.c07 .duo__head > div{ grid-column:2; grid-row:1; align-self:end }
+  body.c07 .duo__text{ grid-column:2; grid-row:2 }
+  body.c07 .duo__posters{ grid-column:1 / -1; grid-row:3; margin-top:var(--s-3) }
+  body.c07 .duo__cta{ grid-column:1 / -1; grid-row:4 }
+}
+
+/* ---------- Round 9: "Now streaming" sits on the With Love poster as a capsule; the row below is just the two buttons ---------- */
+body.c07 .film__poster .frame{ position:relative }
+body.c07 .film__now{ --h:30px; position:absolute; top:auto; left:calc(clamp(12px, 2vw, 28px) + clamp(48px, 5vw, 72px) + 12px); bottom:calc(clamp(12px, 2vw, 28px) + (clamp(48px, 5vw, 72px) - var(--h)) / 2); display:inline-flex; align-items:center; gap:8px; height:var(--h); margin:0; padding:0 12px; border-radius:var(--r-pill); background:var(--white); color:var(--ink) }   /* beside the play button: the poster's own logos sit in the top corners */
+body.c07 .film__now .dot{ background:var(--key) }
+@media (max-width:759px){ body.c07 .film__now{ --h:22px; left:calc(clamp(12px, 2vw, 28px) + clamp(48px, 5vw, 72px) + 8px); gap:5px; padding:0 8px; font-size:10px; letter-spacing:0; text-transform:none }   /* kept short so it stays clear of the credits printed on the poster */ body.c07 .film__now .dot{ width:6px; height:6px } }
+
+/* ---------- Round 10 · star rows and the #Love poster ---------- */
+body.c07 .film__meta .stars{ margin-top:0 }
+body.c07 .film__meta .film__act{ margin-top:var(--s-4) }
+body.c07 .next__text .stars{ margin-top:var(--s-2) }
+body.c07 .nf__text .stars{ margin-top:var(--s-5) }
+body.c07 .nf__media .frame{ aspect-ratio:2/3 }
+body.c07 .nf__media{ width:min(100%, 46vw, calc(38svh * 2 / 3)); }
+@media (min-width:900px){
+  body.c07 .film{ width:min(100%, max(560px, calc((100svh - var(--top) - var(--pad-b) - 11.5rem) * 16 / 9))) }
+  body.c07 .film__meta{ grid-template-columns:minmax(0, 1fr) auto; column-gap:clamp(24px, 3vw, 48px); align-items:end }
+  body.c07 .nf__in{ grid-template-columns:auto minmax(0, 1fr); justify-content:center }
+  body.c07 .nf__media{ width:min(40vw, calc((100svh - var(--top) - var(--pad-b)) * 2 / 3)) }
+}
+body.c07 .nf__in, body.c07 .nf__text, body.c07 .next__text, body.c07 .film__meta > *{ min-width:0 }
+body.c07 .next__text .stars, body.c07 .nf__text .stars{ max-width:100%; justify-self:stretch }
+body.c07 .film{ container-type:inline-size }
+@container (max-width:860px){
+  body.c07 .film__meta .stars{ --pic:48px; gap:8px }
+  body.c07 .film__meta .stars li{ width:calc(var(--pic) + 18px) }
+  body.c07 .film__meta .stars b{ font-size:12px }
+  body.c07 .film__meta .stars li > span:last-child{ font-size:11px }
+}
+@media (max-width:899px){ body.c07 .nf__in{ grid-template-columns:minmax(0, 1fr) } }
+@media (min-width:760px){ body.c07 .next__text .stars, body.c07 .nf__text .stars{ margin-left:-10px } }
+@container (max-width:860px){
+  body.c07 .film__act{ gap:var(--s-2) }
+  body.c07 .film__act .btn{ min-height:44px; padding:0 18px; font-size:14px }
+}
+@media (max-width:759px){
+  body.c07 .next__text .stars, body.c07 .nf__text .stars{ max-width:none }
+  body.c07 .nf__media{ width:min(100%, 40vw, calc(27svh * 2 / 3)) }
+  body.c07 .nf__in{ gap:var(--s-5) }
+  body.c07 .nf__title{ margin-top:var(--s-3) }
+  body.c07 .nf__lead{ margin-top:var(--s-3) }
+  body.c07 .nf__text .stars{ margin-top:var(--s-4) }
+  body.c07 .nf__cta{ margin-top:var(--s-5); gap:var(--s-2) }
+  body.c07 .nf__cta .btn{ min-height:46px; padding:0 18px; font-size:14px }
+}
